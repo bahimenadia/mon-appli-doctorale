@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon appli de suivi doctorale</title>
+  <style>
+    :root {
+      --rose-bg: #fff5f8;
+      --rose-card: #ffffff;
+      --rose-border: #f3c6d7;
+      --rose-accent: #c94b7c;
+      --rose-soft: #fde7f0;
+      --gold: #b8860b;
+      --text: #2d1f26;
+      --muted: #6e5561;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 192, 217, 0.45), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(244, 214, 152, 0.35), transparent 38%),
+        var(--rose-bg);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .app { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: var(--rose-card);
+      border: 1px solid var(--rose-border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(201, 75, 124, 0.08);
+    }
+    h1 { margin: 0; font-size: 1.4rem; color: var(--rose-accent); }
+    .quote { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 1px solid var(--rose-border);
+      background: var(--rose-soft);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    button.primary {
+      background: var(--rose-accent);
+      border-color: var(--rose-accent);
+      color: #fff;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    nav button.active {
+      background: var(--rose-accent);
+      color: #fff;
+      border-color: var(--rose-accent);
+    }
+    section.panel {
+      display: none;
+      background: var(--rose-card);
+      border: 1px solid var(--rose-border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(201, 75, 124, 0.06);
+    }
+    section.panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card {
+      border: 1px solid var(--rose-border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fffafd;
+    }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.82rem; }
+    th, td { border: 1px solid var(--rose-border); padding: 6px; text-align: left; vertical-align: top; }
+    th { background: var(--rose-soft); }
+    .tracker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+    .day-box {
+      border: 1px solid var(--rose-border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+    }
+    .day-box.ok { background: #ffe4ef; border-color: var(--rose-accent); }
+    .badge-ok {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--rose-accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #1b1518;
+      border: 2px solid var(--gold);
+      cursor: pointer;
+    }
+    .veille-item {
+      border: 1px solid var(--rose-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+    }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #2d1f26;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>🎓 Mon appli de suivi doctorale</h1>
+        <p class="quote" id="dailyQuote">« Chaque petit pas construit la thèse. »</p>
+      </div>
+      <div class="toolbar">
+        <button class="primary" onclick="saveAll()">Enregistrer</button>
+        <button onclick="exportJson()">Export JSON</button>
+        <button onclick="document.getElementById('importInput').click()">Import JSON</button>
+        <input id="importInput" type="file" accept="application/json" hidden onchange="importJson(event)" />
+      </div>
+    </header>
+
+    <nav id="tabs">
+      <button class="active" data-tab="dashboard">Tableau de bord</button>
+      <button data-tab="planning">Planning</button>
+      <button data-tab="suivi">Tableau de suivi</button>
+      <button data-tab="chapitres">Chapitres</button>
+      <button data-tab="veille">Veille Scopus et Colloques</button>
+    </nav>
+
+    <section class="panel active" id="dashboard">
+      <div class="grid-2">
+        <div class="card" onclick="openTab('planning')" style="cursor:pointer">
+          <h3>📅 Planning (aperçu cliquable)</h3>
+          <p id="dashPlanningSummary">Créneaux enregistrés : 0</p>
+        </div>
+        <div class="card" onclick="openTab('veille')" style="cursor:pointer">
+          <h3>🔎 Veille Scopus et Colloques (aperçu cliquable)</h3>
+          <p id="dashVeilleSummary">Fiches en attente : 0</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>⏱️ Tracker quotidien (1h)</h3>
+        <div class="tracker-grid" id="trackerGrid"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="planning">
+      <h3>Emploi du temps compact (06:00–22:00)</h3>
+      <table id="timetable"></table>
+    </section>
+
+    <section class="panel" id="suivi">
+      <h3>Tableau de suivi doctoral</h3>
+      <table id="trackingTable">
+        <thead>
+          <tr><th>Titre</th><th>Type</th><th>Priorité</th><th>Statut</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="chapitres">
+      <h3>Avancement des chapitres</h3>
+      <div id="chaptersList"></div>
+    </section>
+
+    <section class="panel" id="veille">
+      <h3>Veille Scopus et Colloques</h3>
+      <div id="veilleList"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'mon_appli_suivi_doctorale_v1';
+    const DAYS = ['🌸 Lun.', '🌷 Mar.', '🎀 Mer.', '🦋 Jeu.', '✨ Ven.', '🍓 Sam.', '👑 Dim.'];
+    const HOURS = Array.from({ length: 17 }, (_, i) => `${String(i + 6).padStart(2, '0')}:00`);
+
+    const defaultState = {
+      planning: {},
+      tracking: [],
+      veille: [
+        { id: 'v1', title: 'Internal Audit & Organizational Performance (Scopus)', type: 'Scopus', priority: 'Haute' },
+        { id: 'v2', title: 'Colloque Finance & Gouvernance — Appel à communications', type: 'Colloque', priority: 'Moyenne' }
+      ],
+      chapters: [
+        { id: 'c1', name: 'Chapitre 1 — Revue de littérature', value: 0 },
+        { id: 'c2', name: 'Chapitre 2 — Cadre théorique', value: 0 },
+        { id: 'c3', name: 'Chapitre 3 — Méthodologie', value: 0 }
+      ],
+      tracker: Array.from({ length: 30 }, (_, i) => ({ day: i + 1, ok: false }))
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      showToast('Enregistré dans le navigateur ✓');
+    }
+
+    function openTab(tabId) {
+      document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('section.panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+    }
+
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.addEventListener('click', () => openTab(btn.dataset.tab));
+    });
+
+    function dedupeTracking() {
+      const seen = new Set();
+      state.tracking = state.tracking.filter(item => {
+        const key = `${item.title.toLowerCase().trim()}|${item.type}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    async function syncRemoteVeille() {
+      try {
+        const res = await fetch('./veille.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!Array.isArray(remote)) return;
+        const existingTitles = new Set([
+          ...state.veille.map(v => v.title.toLowerCase().trim()),
+          ...state.tracking.map(t => t.title.toLowerCase().trim())
+        ]);
+        remote.forEach((item, idx) => {
+          const title = (item.title || '').trim();
+          if (!title || existingTitles.has(title.toLowerCase())) return;
+          existingTitles.add(title.toLowerCase());
+          state.veille.push({
+            id: item.id || `remote-${Date.now()}-${idx}`,
+            title,
+            type: item.type || 'Veille',
+            priority: item.priority || 'Moyenne'
+          });
+        });
+        render();
+      } catch {}
+    }
+
+    function renderTimetable() {
+      const table = document.getElementById('timetable');
+      let html = '<thead><tr><th style="width:68px">Heure</th>' + DAYS.map(d => `<th>${d}</th>`).join('') + '</tr></thead><tbody>';
+      HOURS.forEach(h => {
+        html += `<tr><td>${h}</td>`;
+        DAYS.forEach((_, dIdx) => {
+          const key = `${dIdx}-${h}`;
+          const val = state.planning[key] || '';
+          html += `<td contenteditable="true" onblur="setSlot('${key}', this.innerText)">${val}</td>`;
+        });
+        html += '</tr>';
+      });
+      html += '</tbody>';
+      table.innerHTML = html;
+    }
+
+    window.setSlot = (key, text) => {
+      state.planning[key] = text.trim();
+      saveAll();
+      updateDash();
+    };
+
+    function renderTracker() {
+      const grid = document.getElementById('trackerGrid');
+      grid.innerHTML = state.tracker.map((item, idx) => `
+        <div class="day-box ${item.ok ? 'ok' : ''}" onclick="toggleDay(${idx})">
+          <div><strong>Jour ${item.day}</strong></div>
+          ${item.ok ? '<span class="badge-ok">✓ OK</span>' : '<span style="font-size:0.75rem;color:#6e5561">1h</span>'}
+        </div>
+      `).join('');
+    }
+
+    window.toggleDay = (idx) => {
+      state.tracker[idx].ok = !state.tracker[idx].ok;
+      if (state.tracker[idx].ok) showToast(`Jour ${state.tracker[idx].day} validé 🎉`);
+      saveAll();
+      renderTracker();
+    };
+
+    function renderChapters() {
+      const wrap = document.getElementById('chaptersList');
+      wrap.innerHTML = state.chapters.map((ch, idx) => `
+        <div class="card" style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+            <strong>${ch.name}</strong>
+            <span>${ch.value}%</span>
+          </div>
+          <input type="range" min="0" max="100" value="${ch.value}"
+            style="background:linear-gradient(90deg,#c94b7c ${ch.value}%,#fde7f0 ${ch.value}%)"
+            oninput="updateChapter(${idx}, this.value)" />
+        </div>
+      `).join('');
+    }
+
+    window.updateChapter = (idx, value) => {
+      state.chapters[idx].value = Number(value);
+      saveAll();
+      renderChapters();
+    };
+
+    function renderVeille() {
+      const wrap = document.getElementById('veilleList');
+      if (!state.veille.length) {
+        wrap.innerHTML = '<p style="color:#6e5561">Aucune nouvelle fiche en attente.</p>';
+        return;
+      }
+      wrap.innerHTML = state.veille.map(v => `
+        <div class="veille-item">
+          <div>
+            <strong>${v.title}</strong>
+            <div style="font-size:0.8rem;color:#6e5561">${v.type} • Priorité ${v.priority}</div>
+          </div>
+          <button class="primary" onclick="moveToTracking('${v.id}')">Ajouter au suivi</button>
+        </div>
+      `).join('');
+    }
+
+    window.moveToTracking = (id) => {
+      const item = state.veille.find(v => v.id === id);
+      if (!item) return;
+      state.tracking.push({ title: item.title, type: item.type, priority: item.priority, status: 'À traiter' });
+      state.veille = state.veille.filter(v => v.id !== id);
+      dedupeTracking();
+      saveAll();
+      render();
+      showToast('Ajouté au suivi et retiré de la veille');
+    };
+
+    function renderTracking() {
+      const tbody = document.querySelector('#trackingTable tbody');
+      tbody.innerHTML = state.tracking.length
+        ? state.tracking.map(t => `<tr><td>${t.title}</td><td>${t.type}</td><td>${t.priority}</td><td>${t.status}</td></tr>`).join('')
+        : '<tr><td colspan="4" style="color:#6e5561">Aucun élément dans le suivi pour le moment.</td></tr>';
+    }
+
+    function updateDash() {
+      const filled = Object.values(state.planning).filter(Boolean).length;
+      document.getElementById('dashPlanningSummary').textContent = `Créneaux renseignés : ${filled}`;
+      document.getElementById('dashVeilleSummary').textContent = `Fiches en attente : ${state.veille.length}`;
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'suivi-doctorale.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJson(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = { ...defaultState, ...JSON.parse(reader.result) };
+          dedupeTracking();
+          saveAll();
+          render();
+        } catch {
+          showToast('Fichier JSON invalide');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function render() {
+      dedupeTracking();
+      renderTimetable();
+      renderTracker();
+      renderChapters();
+      renderVeille();
+      renderTracking();
+      updateDash();
+    }
+
+    render();
+    syncRemoteVeille();
+  </script>
+</body>
+</html>
