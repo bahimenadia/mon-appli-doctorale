@@ -139,6 +139,7 @@
 
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" onclick="saveManual()" class="rounded-xl bg-teal px-3.5 py-2 text-xs font-semibold text-white hover:opacity-95 transition">Enregistrer</button>
+        <button type="button" onclick="copyGitHubCode()" class="rounded-xl border border-pink-300 bg-pink-50 px-3.5 py-2 text-xs font-semibold text-pink-800 hover:bg-pink-100 transition">Copier code GitHub</button>
         <button type="button" onclick="exportJSON()" class="rounded-xl border border-borderWarm bg-white px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-50 transition">Exporter JSON</button>
         <label class="cursor-pointer rounded-xl border border-borderWarm bg-white px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-50 transition">
           Importer JSON
@@ -485,6 +486,7 @@
     let quoteOffset = 0;
     let lastTransferredId = null;
 
+    /*__EMBEDDED_STATE_START__*/
     const DEFAULT_STATE = {
       activeTab: 'dashboard',
       showAllDeadlines: false,
@@ -578,6 +580,7 @@
         { name: 'Revue Économie & Management (Littéraire / Indexée)', publisher: 'Revue académique', deadline: '2027-06-01', deadlineLabel: '1 juin 2027', category: 'Revues Scopus', type: 'Article / SI', relevance: 'Basse', notes: 'Note méthodologique et revue de littérature.', url: 'https://www.cairn.info/' }
       ]
     };
+    /*__EMBEDDED_STATE_END__*/
 
     function cloneDefaultState() { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
     function normalizeMatchKey(str) {
@@ -620,7 +623,12 @@
     }
     let state = loadState();
     function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { showToast('Sauvegarde locale indisponible.'); } }
-    function saveManual() { state.tracking = dedupeTracking(state.tracking); saveState(); renderAll(); showToast('Modifications enregistrées.'); }
+    function saveManual() {
+      state.tracking = dedupeTracking(state.tracking);
+      saveState();
+      renderAll();
+      showToast('Modifications enregistrées — prêtes pour Copier code GitHub.');
+    }
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -930,6 +938,76 @@
       if (veilleEl) veilleEl.innerHTML = state.veille.slice(0, 3).map(v => `<div class="flex items-center justify-between gap-2 rounded-xl border border-borderWarm bg-ivory px-3 py-2 text-xs"><div class="min-w-0"><p class="truncate font-semibold text-navy">${escapeHtml(v.name)}</p><p class="truncate text-[11px] text-muted">${escapeHtml(v.publisher)} · ${escapeHtml(v.deadlineLabel)}</p></div><span class="shrink-0 rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-semibold text-pink-700">${escapeHtml(v.relevance || 'Nouveau')}</span></div>`).join('');
     }
     function exportJSON() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'mon-appli-de-suivi-doctorale.json'; a.click(); URL.revokeObjectURL(url); showToast('Export JSON téléchargé.'); }
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          showToast('Code index.html avec vos modifs copié pour GitHub !');
+          return true;
+        }
+      } catch {
+        // Fallback vers téléchargement ci-dessous
+      } finally {
+        ta.remove();
+      }
+      return false;
+    }
+    function buildUpdatedIndexHtml() {
+      const snapshot = JSON.stringify(state, null, 2)
+        .replace(/</g, '\\u003c')
+        .replace(/>/g, '\\u003e');
+      const markerStart = '/*__EMBEDDED_STATE_START__*/';
+      const markerEnd = '/*__EMBEDDED_STATE_END__*/';
+      const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const replacement = `${markerStart}\n    const DEFAULT_STATE = ${snapshot};\n    ${markerEnd}`;
+      if (docHtml.includes(markerStart) && docHtml.includes(markerEnd)) {
+        const escStart = markerStart.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const escEnd = markerEnd.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return docHtml.replace(new RegExp(`${escStart}[\\s\\S]*?${escEnd}`), replacement);
+      }
+      return docHtml.replace(/const DEFAULT_STATE = \{[\s\S]*?\n    \};/, replacement);
+    }
+    async function copyGitHubCode() {
+      state.tracking = dedupeTracking(state.tracking);
+      saveState();
+      const updatedHtml = buildUpdatedIndexHtml();
+
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(updatedHtml);
+          copied = true;
+          showToast('Code index.html complet (avec vos modifs) copié pour GitHub !');
+        } catch {
+          copied = copyTextFallback(updatedHtml);
+        }
+      } else {
+        copied = copyTextFallback(updatedHtml);
+      }
+
+      if (!copied) {
+        try {
+          const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Presse-papiers bloqué : index.html téléchargé avec vos modifs.');
+        } catch {
+          showToast('Impossible de copier ou télécharger sur ce navigateur.');
+        }
+      }
+    }
     function importJSON(e) { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(reader.result); const def = cloneDefaultState(); state = { ...def, ...parsed, tracking: Array.isArray(parsed.tracking) ? dedupeTracking(parsed.tracking) : def.tracking }; saveState(); renderAll(); showToast('Données importées.'); } catch { showToast('Fichier JSON invalide.'); } }; reader.readAsText(file); }
     function resetDemoData() { lastTransferredId = null; state = cloneDefaultState(); state.tracking = dedupeTracking(state.tracking); saveState(); renderAll(); showToast('Données réinitialisées (45 échéances & 12 veilles).'); }
     function renderAll() { renderDailyQuote(); renderKPIs(); renderDeadlines30(); renderDashboardMiniPreviews(); renderTracking(); renderChapters(); renderDailyTracker(); renderTodos(); renderPlanning(); renderVeille(); switchTab(state.activeTab || 'dashboard'); }
