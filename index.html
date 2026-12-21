@@ -54,7 +54,6 @@
       border-radius: 1.15rem;
       box-shadow: 0 6px 20px rgba(190, 24, 93, 0.06);
     }
-    /* Curseur personnalisé : chapeau de diplômée noir avec fil doré */
     input[type="range"].grad-slider {
       --pct: 0%;
       -webkit-appearance: none;
@@ -79,9 +78,7 @@
       filter: drop-shadow(0 2px 4px rgba(17, 24, 39, 0.28));
       transition: transform 0.15s ease;
     }
-    input[type="range"].grad-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
-    }
+    input[type="range"].grad-slider::-webkit-slider-thumb:hover { transform: scale(1.12); }
     input[type="range"].grad-slider::-moz-range-thumb {
       width: 34px;
       height: 34px;
@@ -94,9 +91,6 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,12 4,24 32,36 60,24' fill='%23111827'/%3E%3Cpath d='M16,30 v11 c0,5 32,5 32,0 V30 L32,38 Z' fill='%231F2937'/%3E%3Cpath d='M52,26 v15' stroke='%23F59E0B' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='52' cy='43' r='4.2' fill='%23FBBF24'/%3E%3C/svg%3E");
       filter: drop-shadow(0 2px 4px rgba(17, 24, 39, 0.28));
       transition: transform 0.15s ease;
-    }
-    input[type="range"].grad-slider::-moz-range-thumb:hover {
-      transform: scale(1.12);
     }
     input[type="range"].grad-slider::-moz-range-progress {
       height: 10px;
@@ -144,44 +138,27 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="saveManual()" class="rounded-xl bg-teal px-3.5 py-2 text-xs font-semibold text-white hover:opacity-95 transition">
-          Enregistrer
-        </button>
-        <button type="button" onclick="exportJSON()" class="rounded-xl border border-borderWarm bg-white px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-50 transition">
-          Exporter JSON
-        </button>
+        <button type="button" onclick="saveManual()" class="rounded-xl bg-teal px-3.5 py-2 text-xs font-semibold text-white hover:opacity-95 transition">Enregistrer</button>
+        <button type="button" onclick="exportJSON()" class="rounded-xl border border-borderWarm bg-white px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-50 transition">Exporter JSON</button>
         <label class="cursor-pointer rounded-xl border border-borderWarm bg-white px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-50 transition">
           Importer JSON
           <input id="importInput" type="file" accept="application/json" class="hidden" onchange="importJSON(event)" />
         </label>
-        <button type="button" onclick="resetDemoData()" class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition">
-          Réinitialiser
-        </button>
+        <button type="button" onclick="resetDemoData()" class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition">Réinitialiser</button>
       </div>
     </div>
 
-    <!-- Navigation 5 onglets -->
     <nav class="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 pb-3 sm:px-6 lg:px-8" aria-label="Sections du tableau de bord">
-      <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn tab-active shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium transition">
-        Tableau de bord
-      </button>
-      <button type="button" data-tab="tracking" onclick="switchTab('tracking')" class="tab-btn shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium text-muted hover:bg-white hover:text-navy transition">
-        Suivi
-      </button>
-      <button type="button" data-tab="progress" onclick="switchTab('progress')" class="tab-btn shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium text-muted hover:bg-white hover:text-navy transition">
-        Avancement de la thèse
-      </button>
-      <button type="button" data-tab="planning" onclick="switchTab('planning')" class="tab-btn shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium text-muted hover:bg-white hover:text-navy transition">
-        Planning
-      </button>
-      <button type="button" data-tab="veille" onclick="switchTab('veille')" class="tab-btn shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium text-muted hover:bg-white hover:text-navy transition">
-        Veille Scopus et Colloques
-      </button>
+      <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn tab-active shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium transition">Tableau de bord</button>
+      <button type="button" data-tab="tracking" onclick="switchTab('tracking')" class="tab-btn shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium text-muted hover:bg-white hover:text-navy transition">Suivi</button>
+      <button type="button" data-tab="progress" onclick="switchTab('progress')" class="tab-btn shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium text-muted hover:bg-white hover:text-navy transition">Avancement de la thèse</button>
+      <button type="button" data-tab="planning" onclick="switchTab('planning')" class="tab-btn shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium text-muted hover:bg-white hover:text-navy transition">Planning</button>
+      <button type="button" data-tab="veille" onclick="switchTab('veille')" class="tab-btn shrink-0 rounded-xl px-4 py-2.5 text-sm font-medium text-muted hover:bg-white hover:text-navy transition">Veille Scopus et Colloques</button>
     </nav>
   </header>
 
   <main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-    <!-- Citation girly & motivante du jour -->
+    <!-- Citation motivante du jour -->
     <section class="glass-card flex flex-col gap-3 border-pink-200 bg-gradient-to-r from-pink-50/95 via-white/95 to-rose-50/95 px-5 py-4 sm:flex-row sm:items-center sm:justify-between" aria-label="Citation motivante du jour">
       <div class="flex items-start gap-3">
         <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pink-100 text-lg">💖</span>
@@ -190,9 +167,7 @@
           <p id="daily-quote-text" class="mt-0.5 font-serif text-base font-medium text-navy sm:text-lg"></p>
         </div>
       </div>
-      <button type="button" onclick="cycleDailyQuote()" class="shrink-0 self-start rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-xs font-semibold text-pink-700 hover:bg-pink-50 transition sm:self-center">
-        🌸 Autre citation
-      </button>
+      <button type="button" onclick="cycleDailyQuote()" class="shrink-0 self-start rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-xs font-semibold text-pink-700 hover:bg-pink-50 transition sm:self-center">🌸 Autre citation</button>
     </section>
 
     <!-- 4 cartes KPI globales -->
@@ -201,7 +176,7 @@
         <p class="text-xs font-semibold uppercase tracking-wider text-muted">Échéances 30j</p>
         <div class="mt-2 flex items-baseline justify-between">
           <span id="kpi-30days" class="font-serif text-3xl font-semibold text-amber-700">0</span>
-          <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">20 déc → 19 jan</span>
+          <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">21 déc → 20 jan</span>
         </div>
         <p class="mt-2 text-xs text-muted">Fenêtre active 30 jours</p>
       </div>
@@ -242,22 +217,16 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 class="font-serif text-xl font-semibold text-navy">Échéances à venir (30 prochains jours)</h2>
-            <p class="text-sm text-muted">Du 20 décembre 2026 au 19 janvier 2027 — coordination Pr. Si Mohamed Bouaziz.</p>
+            <p class="text-sm text-muted">Du 21 décembre 2026 au 20 janvier 2027 — coordination Pr. Si Mohamed Bouaziz.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="toggleAllDeadlinesBtn" onclick="toggleAllDeadlines()" class="rounded-xl border border-borderWarm bg-ivory px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-100 transition">
-              Voir toutes les échéances
-            </button>
-            <button type="button" onclick="openQuickAddToTracking()" class="rounded-xl bg-navy px-3.5 py-2 text-xs font-semibold text-white hover:bg-navyLight transition">
-              + Ajouter une échéance
-            </button>
+            <button type="button" id="toggleAllDeadlinesBtn" onclick="toggleAllDeadlines()" class="rounded-xl border border-borderWarm bg-ivory px-3.5 py-2 text-xs font-semibold text-navy hover:bg-slate-100 transition">Voir toutes les échéances</button>
+            <button type="button" onclick="openQuickAddToTracking()" class="rounded-xl bg-navy px-3.5 py-2 text-xs font-semibold text-white hover:bg-navyLight transition">+ Ajouter une échéance</button>
           </div>
         </div>
-
         <div id="deadlines-30-list" class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2"></div>
       </div>
 
-      <!-- Mini tableaux cliquables : Planning & Veille Scopus / Colloques -->
       <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div onclick="switchTab('planning')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab('planning');}" class="glass-card group cursor-pointer p-5 transition hover:-translate-y-0.5 hover:border-pink-400">
           <div class="flex items-center justify-between gap-2">
@@ -266,9 +235,7 @@
           </div>
           <div class="mt-3 overflow-hidden rounded-xl border border-borderWarm bg-white">
             <table class="w-full table-fixed border-collapse text-center text-[8px]">
-              <thead>
-                <tr id="mini-planning-head" class="border-b border-borderWarm bg-pink-50/80 text-pink-900"></tr>
-              </thead>
+              <thead><tr id="mini-planning-head" class="border-b border-borderWarm bg-pink-50/80 text-pink-900"></tr></thead>
               <tbody id="mini-planning-body" class="divide-y divide-borderWarm"></tbody>
             </table>
           </div>
@@ -308,9 +275,12 @@
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 class="font-serif text-xl font-semibold text-navy">Tableau de suivi doctoral</h2>
-            <p class="text-sm text-muted">Recherche, filtrage par priorité/catégorie/statut, modification inline et déduplication automatique.</p>
+            <p class="text-sm text-muted">
+              <span id="tracking-count-badge" class="font-semibold text-teal">0 échéances</span> · Recherche, filtrage, modification inline et déduplication automatique.
+            </p>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button type="button" id="trackingScopeBtn" onclick="toggleTrackingScope()" class="rounded-xl border border-pink-300 bg-pink-50 px-3 py-2 text-xs font-semibold text-pink-800 hover:bg-pink-100 transition">30 prochaines actives</button>
             <input id="searchTracking" type="search" oninput="renderTracking()" placeholder="Rechercher..." class="rounded-xl border border-borderWarm bg-white px-3 py-2 text-sm text-navy" />
             <select id="filterCategory" onchange="renderTracking()" class="rounded-xl border border-borderWarm bg-white px-3 py-2 text-sm text-navy">
               <option value="all">Toutes catégories</option>
@@ -360,9 +330,7 @@
             <option value="En attente validation">En attente validation</option>
             <option value="Soumis">Soumis</option>
           </select>
-          <button type="submit" class="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navyLight transition">
-            + Ajouter
-          </button>
+          <button type="submit" class="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navyLight transition">+ Ajouter</button>
           <input id="trNotes" type="text" placeholder="Notes / Indexation / Lieu (optionnel)" class="rounded-xl border border-borderWarm bg-white px-3 py-2 text-sm sm:col-span-2 lg:col-span-8" />
         </form>
 
@@ -388,7 +356,6 @@
 
     <!-- ==================== ONGLET 3 : AVANCEMENT DE LA THÈSE ==================== -->
     <section id="tab-progress" class="tab-panel hidden space-y-6">
-      <!-- Carte Avancement par chapitre -->
       <div class="glass-card p-5 sm:p-6">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -400,7 +367,6 @@
         <div id="chapters-list" class="mt-4 space-y-3"></div>
       </div>
 
-      <!-- Carte Tracker quotidien (1h min / jour) -->
       <div class="glass-card p-5 sm:p-6">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -409,16 +375,13 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span id="streak-badge" class="rounded-full bg-tealSoft px-3 py-1 text-xs font-semibold text-teal">Série : 0 j</span>
-            <button type="button" id="today-check-btn" onclick="toggleDailyCheck(getTodayStr())" class="rounded-xl bg-teal px-4 py-2 text-xs font-semibold text-white hover:opacity-95 transition">
-              Valider aujourd'hui (1h)
-            </button>
+            <button type="button" id="today-check-btn" onclick="toggleDailyCheck(getTodayStr())" class="rounded-xl bg-teal px-4 py-2 text-xs font-semibold text-white hover:opacity-95 transition">Valider aujourd'hui (1h)</button>
           </div>
         </div>
         <div id="daily-tracker-grid" class="mt-4 grid grid-cols-7 gap-2 sm:grid-cols-14"></div>
         <p id="daily-tracker-summary" class="mt-3 text-xs font-medium text-muted"></p>
       </div>
 
-      <!-- Carte To-do list des tâches de thèse -->
       <div class="glass-card p-5 sm:p-6">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -427,14 +390,10 @@
           </div>
           <span id="todos-count-badge" class="rounded-full bg-navy/10 px-3 py-1 text-xs font-semibold text-navy">0 / 0 faites</span>
         </div>
-
         <form onsubmit="addTodoItem(event)" class="mt-4 flex flex-col gap-2 sm:flex-row">
           <input id="todoInput" type="text" required placeholder="Ajouter une tâche (ex. : relire le chapitre 2, préparer la fiche de lecture...)" class="flex-1 rounded-xl border border-borderWarm bg-white px-3.5 py-2 text-sm text-navy" />
-          <button type="submit" class="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navyLight transition">
-            + Ajouter
-          </button>
+          <button type="submit" class="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navyLight transition">+ Ajouter</button>
         </form>
-
         <div id="todos-list" class="mt-4 space-y-2"></div>
       </div>
     </section>
@@ -448,43 +407,25 @@
             <p class="text-sm text-muted">Encadrement (Pr. Bouaziz &amp; prof de soutien), surveillances, RDV élèves, conférences et temps dédié thèse.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="clearPlanningSlots()" class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition">
-              Vider les créneaux
-            </button>
-            <button type="button" onclick="quickAddThesisBlock()" class="rounded-xl bg-teal px-4 py-2 text-xs font-semibold text-white hover:opacity-95 transition">
-              + Bloc temps dédié thèse
-            </button>
+            <button type="button" onclick="clearPlanningSlots()" class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition">Vider les créneaux</button>
+            <button type="button" onclick="quickAddThesisBlock()" class="rounded-xl bg-teal px-4 py-2 text-xs font-semibold text-white hover:opacity-95 transition">+ Bloc temps dédié thèse</button>
           </div>
         </div>
-
         <div id="planning-filters" class="mt-4 flex flex-wrap gap-2"></div>
-
-        <!-- Barre de navigation de la semaine -->
         <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-borderWarm bg-white px-4 py-2.5">
           <div class="flex items-center gap-2">
-            <button type="button" onclick="shiftWeek(-7)" class="rounded-lg border border-borderWarm bg-ivory px-3 py-1.5 text-xs font-semibold text-navy hover:bg-slate-100 transition">
-              ← Semaine préc.
-            </button>
-            <button type="button" onclick="resetWeekToRef()" class="rounded-lg border border-borderWarm bg-ivory px-3 py-1.5 text-xs font-semibold text-navy hover:bg-slate-100 transition">
-              Semaine du 21 déc.
-            </button>
-            <button type="button" onclick="shiftWeek(7)" class="rounded-lg border border-borderWarm bg-ivory px-3 py-1.5 text-xs font-semibold text-navy hover:bg-slate-100 transition">
-              Semaine suiv. →
-            </button>
+            <button type="button" onclick="shiftWeek(-7)" class="rounded-lg border border-borderWarm bg-ivory px-3 py-1.5 text-xs font-semibold text-navy hover:bg-slate-100 transition">← Semaine préc.</button>
+            <button type="button" onclick="resetWeekToRef()" class="rounded-lg border border-borderWarm bg-ivory px-3 py-1.5 text-xs font-semibold text-navy hover:bg-slate-100 transition">Semaine du 21 déc.</button>
+            <button type="button" onclick="shiftWeek(7)" class="rounded-lg border border-borderWarm bg-ivory px-3 py-1.5 text-xs font-semibold text-navy hover:bg-slate-100 transition">Semaine suiv. →</button>
           </div>
           <span id="week-range-label" class="text-xs font-semibold text-teal"></span>
         </div>
-
-        <!-- Grille emploi du temps compacte : Lun. -> Dim., 06h -> 22h -->
         <div class="mt-3 overflow-x-auto rounded-xl border border-borderWarm bg-white">
           <table class="w-full table-fixed border-collapse text-left text-[11px]">
-            <thead>
-              <tr id="timetable-header" class="border-b border-borderWarm bg-ivory text-navy"></tr>
-            </thead>
+            <thead><tr id="timetable-header" class="border-b border-borderWarm bg-ivory text-navy"></tr></thead>
             <tbody id="timetable-body" class="divide-y divide-borderWarm"></tbody>
           </table>
         </div>
-
         <form onsubmit="addPlanningSlot(event)" class="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-borderWarm bg-ivory p-4 sm:grid-cols-2 lg:grid-cols-6">
           <select id="plType" class="rounded-xl border border-borderWarm bg-white px-3 py-2 text-sm lg:col-span-2">
             <option value="Temps dédié thèse">Temps dédié uniquement à la thèse (à remplir)</option>
@@ -497,11 +438,8 @@
           <input id="plDate" type="date" required class="rounded-xl border border-borderWarm bg-white px-3 py-2 text-sm" />
           <input id="plTime" type="text" placeholder="ex. 09:00–11:00" class="rounded-xl border border-borderWarm bg-white px-3 py-2 text-sm" />
           <input id="plTitle" type="text" required placeholder="Titre / Salle / Objet" class="rounded-xl border border-borderWarm bg-white px-3 py-2 text-sm" />
-          <button type="submit" class="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navyLight transition">
-            Ajouter
-          </button>
+          <button type="submit" class="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navyLight transition">Ajouter</button>
         </form>
-
         <div id="planning-list" class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2"></div>
       </div>
     </section>
@@ -512,11 +450,10 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 class="font-serif text-xl font-semibold text-navy">Veille Scopus et Colloques</h2>
-            <p class="text-sm text-muted">Les trouvailles s'accumulent au fil de la veille ; choisissez la pertinence puis cliquez pour transférer vers le suivi.</p>
+            <p class="text-sm text-muted">Les trouvailles non encore présentes dans le suivi s'accumulent ici ; transférez-les en un clic vers le tableau de suivi.</p>
           </div>
-          <span class="rounded-full bg-navy/10 px-3 py-1 text-xs font-semibold text-navy">Maj : 20 déc. 2026</span>
+          <span class="rounded-full bg-navy/10 px-3 py-1 text-xs font-semibold text-navy">Maj : 21 déc. 2026</span>
         </div>
-
         <form onsubmit="addVeilleFinding(event)" class="mt-4 grid grid-cols-1 gap-3 rounded-xl border border-borderWarm bg-ivory p-4 sm:grid-cols-2 lg:grid-cols-6">
           <input id="vfName" type="text" required placeholder="Revue Scopus / Colloque" class="rounded-xl border border-borderWarm bg-white px-3 py-2 text-sm lg:col-span-2" />
           <input id="vfPublisher" type="text" required placeholder="Éditeur / Institution" class="rounded-xl border border-borderWarm bg-white px-3 py-2 text-sm" />
@@ -525,20 +462,17 @@
             <option value="Revues Scopus">Revues Scopus</option>
             <option value="Colloques">Colloques</option>
           </select>
-          <button type="submit" class="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navyLight transition">
-            + Accumuler
-          </button>
+          <button type="submit" class="rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navyLight transition">+ Accumuler</button>
           <input id="vfNotes" type="text" placeholder="Thématique / Audit / Finance / Performance (optionnel)" class="rounded-xl border border-borderWarm bg-white px-3 py-2 text-sm sm:col-span-2 lg:col-span-6" />
         </form>
-
         <div id="veille-cards" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
       </div>
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = 'nadia_these_dashboard_v3';
-    const REF_DATE = new Date('2026-12-20T00:00:00');
+    const STORAGE_KEY = 'nadia_these_dashboard_v4';
+    const REF_DATE = new Date('2026-12-21T00:00:00');
     const DAILY_QUOTES = [
       '« Chaque petite page écrite aujourd’hui rapproche ton nom de la mention très honorable. 👑✨ »',
       '« Brille avec douceur, pense avec rigueur : ta thèse est le reflet de ta résilience. 🌸📚 »',
@@ -549,23 +483,60 @@
       '« Aujourd’hui est un beau jour pour faire avancer la science avec ton énergie. 🍓✨ »'
     ];
     let quoteOffset = 0;
+    let lastTransferredId = null;
 
     const DEFAULT_STATE = {
       activeTab: 'dashboard',
       showAllDeadlines: false,
+      trackingScope: 'all',
       planningFilter: 'all',
       weekStart: '2026-12-21',
       tracking: [
-        { id: 't1', date: '2026-12-21', title: 'Réunion préparatoire Loi de finances 2027 (Pr. Bouaziz)', category: 'Jalons', type: 'Réunion / Jury', priority: 'Haute', status: 'Confirmé', notes: '17h30–18h30 · Salle J' },
-        { id: 't2', date: '2026-12-28', title: "CIERAPAP’27 (7e Congrès AMG — Résumés étendus)", category: 'Colloques', type: 'Communication', priority: 'Haute', status: 'À soumettre', notes: 'ENA Rabat · Gouvernance & décision' },
-        { id: 't3', date: '2026-12-30', title: 'Table ronde FEGA — Audit, finance & performance', category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'Confirmé', notes: '09h00–12h00 · Salle de conférences' },
-        { id: 't4', date: '2026-12-31', title: 'Soutenance doctorante (Encadrement Pr. Bouaziz)', category: 'Jalons', type: 'Réunion / Jury', priority: 'Moyenne', status: 'Confirmé', notes: '09h00 · Salle de conférence' },
-        { id: 't5', date: '2027-02-05', title: 'Cogent Business & Management — Audit & contrôle SI', category: 'Revues Scopus', type: 'Article / SI', priority: 'Haute', status: 'En préparation', notes: 'Taylor & Francis · Scopus' },
-        { id: 't6', date: '2027-02-14', title: 'IJCIEOM 2027 (Actes Springer / Scopus)', category: 'Revues Scopus', type: 'Communication', priority: 'Moyenne', status: 'À soumettre', notes: 'Performance & transitions opérationnelles' },
-        { id: 't7', date: '2027-02-15', title: 'IFBAE 2027 (Congrès académique)', category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: 'Stratégie, gouvernance & finance' },
-        { id: 't8', date: '2027-03-30', title: 'Journal of Strategy and Management — Special Issue', category: 'Revues Scopus', type: 'Article / SI', priority: 'Haute', status: 'En attente validation', notes: 'Emerald · Strategy under extreme institutional shock' },
-        { id: 't9', date: '2027-05-10', title: 'Congrès international CODYTER 2027', category: 'Colloques', type: 'Communication', priority: 'Basse', status: 'En préparation', notes: 'UCA / ESTE · Performance organisationnelle' },
-        { id: 't10', date: '2027-06-16', title: '15e Congrès de l’AEI (Grenoble)', category: 'Colloques', type: 'Communication', priority: 'Basse', status: 'En préparation', notes: 'CERAG / Grenoble IAE · Audit & stratégie' }
+        { id: 't01', date: '2026-12-21', title: 'Réunion préparatoire — Table ronde « Loi de finances 2027 » (Master CCA / Pr Bouaziz)', category: 'Jalons', type: 'Réunion / Jury', priority: 'Haute', status: 'Confirmé', notes: '17h30 — Salle J du pavillon des Masters' },
+        { id: 't02', date: '2026-12-28', title: "CIERAPAP'27 — Repenser la performance dans le management public (ENA Rabat)", category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'À soumettre', notes: 'https://cierapap.site/ · Valider avec Pr Bouaziz' },
+        { id: 't03', date: '2026-12-30', title: 'Table ronde « Loi de finances 2027 » (Master CCA / FEGA)', category: 'Jalons', type: 'Réunion / Jury', priority: 'Haute', status: 'Confirmé', notes: '09h00–12h30 — Salle de conférences FEGA (loi n° 60-26)' },
+        { id: 't04', date: '2026-12-31', title: 'ISAIMCOS 2027 — IA, innovation, gouvernance et DD (Taroudant)', category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: 'Résumé 200 mots max · Accord Pr Bouaziz requis' },
+        { id: 't05', date: '2026-12-31', title: 'Journal of Strategy and Management (Emerald — Knowledge Management & AI)', category: 'Revues Scopus', type: 'Article / SI', priority: 'Haute', status: 'En préparation', notes: 'Scopus · ScholarOne · Papier complet' },
+        { id: 't06', date: '2026-12-31', title: 'M@n@gement (AIMS — Numéro spécial relecture critique & méthodologique)', category: 'Revues Scopus', type: 'Article / SI', priority: 'Basse', status: 'En préparation', notes: 'Scopus / FNEGE rang 1 / CNRS' },
+        { id: 't07', date: '2026-12-31', title: 'Colloque communication interculturelle et pensée complexe (FSJES-UMI Meknès)', category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'En attente validation', notes: 'Ajouté veille 15 déc. 2026' },
+        { id: 't08', date: '2026-12-31', title: 'Soutenance doctorante (encadrement Pr. Bouaziz)', category: 'Jalons', type: 'Réunion / Jury', priority: 'Moyenne', status: 'Confirmé', notes: '09h00 — Salle de conférence' },
+        { id: 't09', date: '2027-01-10', title: "ICBDT'2027 — Business and Digital Technology (Bahreïn)", category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: 'Actes Springer/Emerald Scopus' },
+        { id: 't10', date: '2027-01-10', title: 'Rencontres de la Résilience Nationale 2027 (Paris La Défense)', category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'À soumettre', notes: 'Résumé 500 mots · Attention chevauchement CIGEP' },
+        { id: 't11', date: '2027-01-10', title: '9èmes Journées doctorales — GIS Démocratie & Participation (UNamur)', category: 'Colloques', type: 'Communication', priority: 'Basse', status: 'En préparation', notes: 'Proposition 2 pages · Accord Pr Bouaziz' },
+        { id: 't12', date: '2027-01-12', title: 'EURAM 2027 Annual Conference — Embracing resilience (Amsterdam)', category: 'Colloques', type: 'Communication', priority: 'Haute', status: 'En préparation', notes: 'Articles complets 14h00 CET' },
+        { id: 't13', date: '2027-01-15', title: 'CIPOC 2027 — Sport, innovation et développement territorial (Agadir)', category: 'Colloques', type: 'Communication', priority: 'Basse', status: 'En préparation', notes: 'Microsoft CMT · Gratuit' },
+        { id: 't14', date: '2027-01-15', title: '8e Congrès de l’AEGES — Section résilience organisationnelle (Lille)', category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: 'Projet 4 000 signes' },
+        { id: 't15', date: '2027-01-15', title: '15e Congrès de l’AEI — Entrepreneuriat innovant et régénératif (Grenoble)', category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'À soumettre', notes: 'Accord écrit Pr Bouaziz requis' },
+        { id: 't16', date: '2027-01-18', title: 'AIM 2027 — 32e Conférence Association Information et Management (Grenoble)', category: 'Colloques', type: 'Communication', priority: 'Haute', status: 'Confirmé', notes: 'Retenu — Contrôle / systèmes de pilotage' },
+        { id: 't17', date: '2027-01-18', title: '2e Colloque international management hospitalier & territorial (ENCG Fès)', category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'En attente validation', notes: 'Accord écrit Pr Bouaziz requis' },
+        { id: 't18', date: '2027-01-30', title: 'CIGEP 2027 — Dépôt des textes complets (Marrakech)', category: 'Colloques', type: 'Communication', priority: 'Haute', status: 'Confirmé', notes: 'Accepté · Max 20 p. · .doc' },
+        { id: 't19', date: "2027-01-30", title: "CICI'27 — 3e Colloque Communication et Information (Béni Mellal)", category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: 'WoS / Scopus / IMIST' },
+        { id: 't20', date: '2027-01-31', title: '1re Conf. Int. d’Économie Appliquée — FEG Guelmim (Hybride)', category: 'Colloques', type: 'Communication', priority: 'Basse', status: 'En préparation', notes: 'Résumé 500–700 mots' },
+        { id: 't21', date: '2027-02-04', title: 'Cogent Business & Management — Transformation numérique des PME', category: 'Revues Scopus', type: 'Article / SI', priority: 'Moyenne', status: 'En préparation', notes: 'Taylor & Francis · Scopus' },
+        { id: 't22', date: '2027-02-05', title: 'Cogent Business & Management — Qualité de l’information ESG', category: 'Revues Scopus', type: 'Article / SI', priority: 'Haute', status: 'En préparation', notes: 'Taylor & Francis · Scopus' },
+        { id: 't23', date: '2027-02-14', title: 'IJCIEOM 2027 — Actes Springer / Scopus', category: 'Revues Scopus', type: 'Communication', priority: 'Moyenne', status: 'À soumettre', notes: 'Résilience & transitions opérationnelles' },
+        { id: 't24', date: '2027-02-15', title: 'IFBAE 2027 — Congrès académique', category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: 'Stratégie, gouvernance & finance' },
+        { id: 't25', date: '2027-02-28', title: 'ISAIMCOS 2027 — Dépôt texte complet', category: 'Jalons', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: 'Suite résumé 200 mots' },
+        { id: 't26', date: '2027-03-05', title: 'Bilan trimestriel n° 2 — Remise à Pr. Si Mohamed Bouaziz', category: 'Jalons', type: 'Réunion / Jury', priority: 'Haute', status: 'À soumettre', notes: 'Période déc. 2026 – fév. 2027' },
+        { id: 't27', date: '2027-03-15', title: '1re Conf. Int. Économie Appliquée Guelmim — Texte complet', category: 'Jalons', type: 'Communication', priority: 'Basse', status: 'En préparation', notes: 'FEG Guelmim' },
+        { id: 't28', date: '2027-03-18', title: 'Colloque international CIGEP 2027 (Jour 1 — Marrakech)', category: 'Colloques', type: 'Communication', priority: 'Haute', status: 'Confirmé', notes: 'Présentation orale · 600 DH' },
+        { id: 't29', date: '2027-03-29', title: "CIERAPAP'27 — Dépôt texte complet (ENA Rabat)", category: 'Jalons', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: '800 DH' },
+        { id: 't30', date: '2027-03-30', title: 'Journal of Strategy and Management — Special Issue', category: 'Revues Scopus', type: 'Article / SI', priority: 'Haute', status: 'En attente validation', notes: 'Emerald · Strategy under institutional shock' },
+        { id: 't31', date: '2027-04-15', title: 'Management international — Gouvernance & audit interne', category: 'Revues Scopus', type: 'Article / SI', priority: 'Haute', status: 'En préparation', notes: 'HEC Montréal · Scopus / Cairn' },
+        { id: 't32', date: '2027-04-28', title: "CIERAPAP'27 — Colloque (Rabat)", category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: '28–29 avril 2027' },
+        { id: 't33', date: '2027-05-10', title: 'Congrès international CODYTER 2027', category: 'Colloques', type: 'Communication', priority: 'Basse', status: 'En préparation', notes: 'UCA / ESTE · Performance organisationnelle' },
+        { id: 't34', date: '2027-05-31', title: '16e Symposium International & Atelier Doctoral ADIMAP (UM6P)', category: 'Colloques', type: 'Communication', priority: 'Haute', status: 'Soumis', notes: '31 mai – 2 juin 2027 · Rabat' },
+        { id: 't35', date: '2027-06-05', title: 'Bilan trimestriel n° 3 — Remise à Pr. Si Mohamed Bouaziz', category: 'Jalons', type: 'Réunion / Jury', priority: 'Haute', status: 'En préparation', notes: 'Période mars – mai 2027' },
+        { id: 't36', date: '2027-06-11', title: '8e Congrès AEGES (Lille) — Texte complet', category: 'Jalons', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: 'Résilience organisationnelle' },
+        { id: 't37', date: '2027-06-14', title: 'IJCIEOM 2027 — Conférence (14–16 juin 2027)', category: 'Colloques', type: 'Communication', priority: 'Moyenne', status: 'En préparation', notes: 'Actes Scopus' },
+        { id: 't38', date: '2027-06-16', title: '15e Congrès de l’AEI (Grenoble)', category: 'Colloques', type: 'Communication', priority: 'Basse', status: 'En préparation', notes: 'CERAG / Grenoble IAE' },
+        { id: 't39', date: '2027-07-01', title: 'Revue Française de Gestion (RFG) — Dossier contrôle & résilience', category: 'Revues Scopus', type: 'Article / SI', priority: 'Moyenne', status: 'En préparation', notes: 'FNEGE / Cairn' },
+        { id: 't40', date: '2027-07-15', title: 'Comptabilité Contrôle Audit (CCA) — Soumission article', category: 'Revues Scopus', type: 'Article / SI', priority: 'Haute', status: 'En préparation', notes: 'AFC · FNEGE rang 1' },
+        { id: 't41', date: '2027-07-31', title: 'Bilan trimestriel n° 4 & dossier réinscription doctorale', category: 'Jalons', type: 'Réunion / Jury', priority: 'Haute', status: 'En préparation', notes: 'Quota passage : 4 art. / 4 comm.' },
+        { id: 't42', date: '2027-09-15', title: 'Revue Internationale de Gouvernance (RIG) — Numéro thématique', category: 'Revues Scopus', type: 'Article / SI', priority: 'Moyenne', status: 'En préparation', notes: 'Gouvernance & pilotage' },
+        { id: 't43', date: '2027-11-15', title: 'Revue Sciences de Gestion (Management Sciences) — Dossier', category: 'Revues Scopus', type: 'Article / SI', priority: 'Basse', status: 'En préparation', notes: 'ISEOR / Cairn' },
+        { id: 't44', date: '2028-03-31', title: 'Pré-soutenance & validation quota directeur (6 art. / 6 comm.)', category: 'Jalons', type: 'Réunion / Jury', priority: 'Haute', status: 'En préparation', notes: 'Dont min. 2 Scopus' },
+        { id: 't45', date: '2028-07-31', title: 'Échéance impérative de soutenance doctorale (FEGA UIZ)', category: 'Jalons', type: 'Réunion / Jury', priority: 'Haute', status: 'En préparation', notes: 'Objectif final' }
       ],
       chapters: [
         { id: 'c1', title: 'Introduction & problématique', progress: 0 },
@@ -575,10 +546,7 @@
         { id: 'c5', title: 'Résultats & discussion', progress: 0 },
         { id: 'c6', title: 'Conclusion & préconisations', progress: 0 }
       ],
-      dailyChecks: {
-        '2026-12-18': true,
-        '2026-12-19': true
-      },
+      dailyChecks: { '2026-12-19': true, '2026-12-20': true },
       todos: [
         { id: 'td1', text: "Recherche d'articles en audit interne, finance & performance", done: false },
         { id: 'td2', text: "Recherche de revue Scopus en rapport avec ma thèse", done: false },
@@ -596,99 +564,33 @@
         { id: 'p4', type: 'Conférence', date: '2026-12-31', time: '09:00–10:00', title: 'Soutenance doctorante (Pr. Bouaziz) — Salle de conférence' }
       ],
       veille: [
-        {
-          name: 'IJCIEOM 2027',
-          publisher: 'Springer · Actes Scopus',
-          deadline: '2027-02-14',
-          deadlineLabel: '14 févr. 2027',
-          category: 'Revues Scopus',
-          type: 'Communication',
-          relevance: 'Haute',
-          notes: 'Performance opérationnelle, contrôle et transitions.',
-          url: 'https://ijcieom.org/2027/call-for-papers.html'
-        },
-        {
-          name: 'IFBAE 2027',
-          publisher: 'Congrès académique',
-          deadline: '2027-02-15',
-          deadlineLabel: '15 févr. 2027',
-          category: 'Colloques',
-          type: 'Communication',
-          relevance: 'Moyenne',
-          notes: 'Stratégie, gouvernance et finance des organisations.',
-          url: 'https://entrepreneuriat.com/category/recherche/appel-a-communication/'
-        },
-        {
-          name: 'Congrès international CODYTER 2027',
-          publisher: 'UCA / ESTE · Colloque',
-          deadline: '2027-05-10',
-          deadlineLabel: '10 mai 2027',
-          category: 'Colloques',
-          type: 'Communication',
-          relevance: 'Basse',
-          notes: 'Territoires, gouvernance et performance organisationnelle.',
-          url: 'https://www.uca.ma/'
-        },
-        {
-          name: '15e Congrès de l’AEI',
-          publisher: 'Grenoble · Sciencesconf',
-          deadline: '2027-06-16',
-          deadlineLabel: '16 juin 2027',
-          category: 'Colloques',
-          type: 'Communication',
-          relevance: 'Moyenne',
-          notes: 'Décision stratégique, audit et économie industrielle.',
-          url: 'https://www.sciencesconf.org/'
-        },
-        {
-          name: 'Management international',
-          publisher: 'HEC Montréal · Scopus / Cairn',
-          deadline: '2027-04-15',
-          deadlineLabel: '15 avr. 2027',
-          category: 'Revues Scopus',
-          type: 'Article / SI',
-          relevance: 'Haute',
-          notes: 'Gouvernance, audit interne et performance financière.',
-          url: 'https://www.managementinternational.ca/'
-        },
-        {
-          name: "CIERAPAP’27 (7e Congrès AMG — Résumés étendus)",
-          publisher: 'ENA Rabat · Colloque',
-          deadline: '2026-12-28',
-          deadlineLabel: '28 déc. 2026',
-          category: 'Colloques',
-          type: 'Communication',
-          relevance: 'Haute',
-          notes: 'Finances publiques, gouvernance et performance.',
-          url: 'https://www.ena.ac.ma/'
-        }
+        { name: 'Meditari Accountancy Research', publisher: 'Emerald · Scopus Q1', deadline: '2027-03-01', deadlineLabel: '1 mars 2027', category: 'Revues Scopus', type: 'Article / SI', relevance: 'Haute', notes: 'Audit, reporting durable et gouvernance financière.', url: 'https://www.emerald.com/medar' },
+        { name: 'CIGI 2027 — Gouvernance et Innovation (Marrakech)', publisher: 'Colloque International', deadline: '2027-01-15', deadlineLabel: '15 janv. 2027', category: 'Colloques', type: 'Communication', relevance: 'Haute', notes: 'Résumé 1 page · Accord Pr Bouaziz requis.', url: 'https://conferencegouvernance.com/' },
+        { name: '6e Colloque international ENCG Fès 2027', publisher: 'ENCG Fès · Colloque', deadline: '2027-02-20', deadlineLabel: '20 févr. 2027', category: 'Colloques', type: 'Communication', relevance: 'Haute', notes: 'Management, résilience et transformation territoriale.', url: 'https://www.encg-fes.ac.ma/' },
+        { name: 'Systems (MDPI — Resilient Organizations)', publisher: 'MDPI · Scopus Q1', deadline: '2027-01-31', deadlineLabel: '31 janv. 2027', category: 'Revues Scopus', type: 'Article / SI', relevance: 'Moyenne', notes: 'Résilience organisationnelle & IA (vérifier APC).', url: 'https://www.mdpi.com/journal/systems/special_issues/54q6zwrxjb' },
+        { name: 'International Journal of Organizational Analysis', publisher: 'Emerald · Scopus', deadline: '2027-03-25', deadlineLabel: '25 mars 2027', category: 'Revues Scopus', type: 'Article / SI', relevance: 'Moyenne', notes: 'Décision stratégique et performance organisationnelle.', url: 'https://www.emerald.com/ijoa' },
+        { name: 'Revue Française de Gouvernance des Organisations', publisher: 'Revue indexée · Cairn', deadline: '2027-04-10', deadlineLabel: '10 avr. 2027', category: 'Revues Scopus', type: 'Article / SI', relevance: 'Moyenne', notes: 'Contrôle interne, conseil d’administration et risques.', url: 'https://www.cairn.info/' },
+        { name: 'Colloque International Finance & Audit Durable (Casablanca)', publisher: 'FSJES / Réseau Maghreb', deadline: '2027-02-26', deadlineLabel: '26 févr. 2027', category: 'Colloques', type: 'Communication', relevance: 'Haute', notes: 'Finance durable, audit et pilotage des PME.', url: 'https://www.univh2c.ma/' },
+        { name: 'Journal of Accounting & Organizational Change', publisher: 'Emerald · Scopus', deadline: '2027-04-20', deadlineLabel: '20 avr. 2027', category: 'Revues Scopus', type: 'Article / SI', relevance: 'Moyenne', notes: 'Mutations comptables et systèmes de contrôle.', url: 'https://www.emerald.com/jaoc' },
+        { name: 'Symposium Francophone Gouvernance & Risques (Bruxelles)', publisher: 'Colloque / Atelier', deadline: '2027-05-05', deadlineLabel: '5 mai 2027', category: 'Colloques', type: 'Communication', relevance: 'Basse', notes: 'Gestion des crises et résilience institutionnelle.', url: 'https://www.sciencesconf.org/' },
+        { name: 'European Management Journal — Special Issue', publisher: 'Elsevier · Scopus Q1', deadline: '2027-05-20', deadlineLabel: '20 mai 2027', category: 'Revues Scopus', type: 'Article / SI', relevance: 'Haute', notes: 'Capacités dynamiques et environnements turbulents.', url: 'https://www.sciencedirect.com/journal/european-management-journal' },
+        { name: 'Colloque Doctorants Sciences de Gestion (Agadir)', publisher: 'FEGA · UIZ', deadline: '2027-03-10', deadlineLabel: '10 mars 2027', category: 'Colloques', type: 'Communication', relevance: 'Haute', notes: 'Présentation chapitre théorique & terrain.', url: 'https://www.uiz.ac.ma/' },
+        { name: 'Revue Économie & Management (Littéraire / Indexée)', publisher: 'Revue académique', deadline: '2027-06-01', deadlineLabel: '1 juin 2027', category: 'Revues Scopus', type: 'Article / SI', relevance: 'Basse', notes: 'Note méthodologique et revue de littérature.', url: 'https://www.cairn.info/' }
       ]
     };
 
-    function cloneDefaultState() {
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    }
-
+    function cloneDefaultState() { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
     function normalizeMatchKey(str) {
-      return String(str || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, ' ')
-        .trim();
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
     }
-
     function dedupeTracking(items) {
       const seen = new Map();
       for (const item of items || []) {
         const key = `${normalizeMatchKey(item.title)}|${item.date || ''}`;
-        if (!seen.has(key)) {
-          seen.set(key, item);
-        }
+        if (!seen.has(key)) seen.set(key, item);
       }
       return Array.from(seen.values());
     }
-
     function isAlreadyInTracking(veilleItem) {
       const targetKey = normalizeMatchKey(veilleItem.name);
       return state.tracking.some(item => {
@@ -698,78 +600,47 @@
         return sameName && item.date === veilleItem.deadline;
       });
     }
-
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return cloneDefaultState();
         const parsed = JSON.parse(raw);
         const def = cloneDefaultState();
-        const merged = {
+        return {
           ...def,
           ...parsed,
           chapters: Array.isArray(parsed.chapters) && parsed.chapters.length ? parsed.chapters : def.chapters,
           todos: Array.isArray(parsed.todos) ? parsed.todos : def.todos,
-          tracking: Array.isArray(parsed.tracking) ? parsed.tracking : def.tracking,
+          tracking: Array.isArray(parsed.tracking) && parsed.tracking.length ? dedupeTracking(parsed.tracking) : def.tracking,
           planning: Array.isArray(parsed.planning) ? parsed.planning : def.planning,
           veille: Array.isArray(parsed.veille) ? parsed.veille : def.veille,
           dailyChecks: parsed.dailyChecks && typeof parsed.dailyChecks === 'object' ? parsed.dailyChecks : def.dailyChecks
         };
-        merged.tracking = dedupeTracking(merged.tracking);
-        return merged;
-      } catch {
-        return cloneDefaultState();
-      }
+      } catch { return cloneDefaultState(); }
     }
-
     let state = loadState();
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        showToast('Sauvegarde locale indisponible.');
-      }
-    }
-
-    function saveManual() {
-      state.tracking = dedupeTracking(state.tracking);
-      saveState();
-      renderAll();
-      showToast('Modifications enregistrées.');
-    }
-
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { showToast('Sauvegarde locale indisponible.'); } }
+    function saveManual() { state.tracking = dedupeTracking(state.tracking); saveState(); renderAll(); showToast('Modifications enregistrées.'); }
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
-
     function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-
-    function getTodayStr() {
-      return '2026-12-20';
-    }
-
+    function getTodayStr() { return '2026-12-21'; }
     function daysFromRef(dateStr) {
       const d = new Date(`${dateStr}T00:00:00`);
       return Math.round((d - REF_DATE) / (1000 * 60 * 60 * 24));
     }
-
     function formatDateFr(dateStr) {
       const d = new Date(`${dateStr}T00:00:00`);
       if (Number.isNaN(d.getTime())) return dateStr;
       return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
     }
-
     function switchTab(tabName) {
       state.activeTab = tabName;
       saveState();
@@ -782,7 +653,6 @@
         btn.classList.toggle('text-muted', !active);
       });
     }
-
     function computeDailyStats() {
       const today = new Date(`${getTodayStr()}T00:00:00`);
       const days = [];
@@ -790,13 +660,7 @@
         const d = new Date(today);
         d.setDate(today.getDate() - i);
         const iso = d.toISOString().slice(0, 10);
-        days.push({
-          iso,
-          label: d.toLocaleDateString('fr-FR', { weekday: 'short' }).slice(0, 2),
-          dayNum: d.getDate(),
-          done: Boolean(state.dailyChecks[iso]),
-          isToday: i === 0
-        });
+        days.push({ iso, label: d.toLocaleDateString('fr-FR', { weekday: 'short' }).slice(0, 2), dayNum: d.getDate(), done: Boolean(state.dailyChecks[iso]), isToday: i === 0 });
       }
       let streak = 0;
       for (let i = days.length - 1; i >= 0; i--) {
@@ -806,23 +670,13 @@
       }
       return { days, streak, doneTotal: days.filter(d => d.done).length };
     }
-
     function renderKPIs() {
-      const in30Count = state.tracking.filter(item => {
-        const diff = daysFromRef(item.date);
-        return diff >= 0 && diff <= 30;
-      }).length;
-
-      const avgChapters = Math.round(
-        state.chapters.reduce((acc, c) => acc + Number(c.progress || 0), 0) / Math.max(1, state.chapters.length)
-      );
-
+      const in30Count = state.tracking.filter(item => { const diff = daysFromRef(item.date); return diff >= 0 && diff <= 30; }).length;
+      const avgChapters = Math.round(state.chapters.reduce((acc, c) => acc + Number(c.progress || 0), 0) / Math.max(1, state.chapters.length));
       const doneTodos = state.todos.filter(t => t.done).length;
       const totalTodos = state.todos.length;
       const todoPct = totalTodos ? Math.round((doneTodos / totalTodos) * 100) : 0;
-
       const { streak, doneTotal } = computeDailyStats();
-
       document.getElementById('kpi-30days').textContent = String(in30Count);
       document.getElementById('kpi-chapters-avg').textContent = `${avgChapters}%`;
       document.getElementById('kpi-chapters-bar').style.width = `${avgChapters}%`;
@@ -831,38 +685,14 @@
       document.getElementById('kpi-streak').textContent = `${streak} j`;
       document.getElementById('kpi-days-total').textContent = `${doneTotal} / 14 j`;
     }
-
-    function toggleAllDeadlines() {
-      state.showAllDeadlines = !state.showAllDeadlines;
-      saveState();
-      renderDeadlines30();
-    }
-
-    function openQuickAddToTracking() {
-      switchTab('tracking');
-      document.getElementById('trDate').value = '2026-12-22';
-      document.getElementById('trTitle').focus();
-    }
-
+    function toggleAllDeadlines() { state.showAllDeadlines = !state.showAllDeadlines; saveState(); renderDeadlines30(); }
+    function openQuickAddToTracking() { switchTab('tracking'); document.getElementById('trDate').value = '2026-12-22'; document.getElementById('trTitle').focus(); }
     function renderDeadlines30() {
       const sorted = [...state.tracking].sort((a, b) => a.date.localeCompare(b.date));
-      const items = state.showAllDeadlines
-        ? sorted
-        : sorted.filter(item => {
-            const diff = daysFromRef(item.date);
-            return diff >= 0 && diff <= 30;
-          });
-
-      document.getElementById('toggleAllDeadlinesBtn').textContent = state.showAllDeadlines
-        ? 'Limiter aux 30 prochains jours'
-        : 'Voir toutes les échéances';
-
+      const items = state.showAllDeadlines ? sorted : sorted.filter(item => { const diff = daysFromRef(item.date); return diff >= 0 && diff <= 30; });
+      document.getElementById('toggleAllDeadlinesBtn').textContent = state.showAllDeadlines ? 'Limiter aux 30 prochains jours' : 'Voir toutes les échéances';
       const container = document.getElementById('deadlines-30-list');
-      if (!items.length) {
-        container.innerHTML = `<p class="text-sm text-muted">Aucune échéance dans cette fenêtre.</p>`;
-        return;
-      }
-
+      if (!items.length) { container.innerHTML = `<p class="text-sm text-muted">Aucune échéance dans cette fenêtre.</p>`; return; }
       container.innerHTML = items.map(item => {
         const diff = daysFromRef(item.date);
         const badge = diff < 0
@@ -870,22 +700,14 @@
           : diff <= 10
             ? `<span class="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-700">J-${diff}</span>`
             : `<span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">J-${diff}</span>`;
-
-        return `
-          <div class="rounded-xl border border-borderWarm bg-ivory p-4">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-teal">${escapeHtml(item.category)} · ${formatDateFr(item.date)}</p>
-                <h3 class="mt-1 font-semibold text-navy">${escapeHtml(item.title)}</h3>
-                <p class="mt-1 text-xs text-muted">${escapeHtml(item.notes || item.type || '')}</p>
-              </div>
-              ${badge}
-            </div>
-          </div>
-        `;
+        return `<div class="rounded-xl border border-borderWarm bg-ivory p-4"><div class="flex items-start justify-between gap-2"><div><p class="text-xs font-semibold uppercase tracking-wider text-teal">${escapeHtml(item.category)} · ${formatDateFr(item.date)}</p><h3 class="mt-1 font-semibold text-navy">${escapeHtml(item.title)}</h3><p class="mt-1 text-xs text-muted">${escapeHtml(item.notes || item.type || '')}</p></div>${badge}</div></div>`;
       }).join('');
     }
-
+    function toggleTrackingScope() {
+      state.trackingScope = state.trackingScope === 'all' ? 'next30' : 'all';
+      saveState();
+      renderTracking();
+    }
     function addTrackingItem(e) {
       e.preventDefault();
       const newItem = {
@@ -898,130 +720,75 @@
         status: document.getElementById('trStatus').value,
         notes: document.getElementById('trNotes').value.trim() || 'Ajout manuel'
       };
-      const exists = state.tracking.some(
-        item => normalizeMatchKey(item.title) === normalizeMatchKey(newItem.title) && item.date === newItem.date
-      );
-      if (exists) {
+      if (state.tracking.some(item => normalizeMatchKey(item.title) === normalizeMatchKey(newItem.title) && item.date === newItem.date)) {
         showToast('Cette entrée figure déjà dans le tableau de suivi.');
         return;
       }
       state.tracking.push(newItem);
       state.tracking = dedupeTracking(state.tracking);
+      lastTransferredId = newItem.id;
       saveState();
       e.target.reset();
-      renderTracking();
-      renderDeadlines30();
-      renderVeille();
-      renderDashboardMiniPreviews();
-      renderKPIs();
+      renderTracking(); renderDeadlines30(); renderVeille(); renderDashboardMiniPreviews(); renderKPIs();
       showToast('Échéance ajoutée au suivi.');
     }
-
-    function updateTrackingPriority(id, priority) {
-      const row = state.tracking.find(t => t.id === id);
-      if (!row) return;
-      row.priority = priority;
-      saveState();
-      renderTracking();
-      showToast('Priorité mise à jour.');
-    }
-
-    function updateTrackingStatus(id, status) {
-      const row = state.tracking.find(t => t.id === id);
-      if (!row) return;
-      row.status = status;
-      saveState();
-      showToast('Statut mis à jour.');
-    }
-
-    function deleteTrackingItem(id) {
-      state.tracking = state.tracking.filter(t => t.id !== id);
-      saveState();
-      renderTracking();
-      renderDeadlines30();
-      renderVeille();
-      renderDashboardMiniPreviews();
-      renderKPIs();
-      showToast('Entrée supprimée.');
-    }
-
+    function updateTrackingPriority(id, priority) { const row = state.tracking.find(t => t.id === id); if (!row) return; row.priority = priority; saveState(); renderTracking(); showToast('Priorité mise à jour.'); }
+    function updateTrackingStatus(id, status) { const row = state.tracking.find(t => t.id === id); if (!row) return; row.status = status; saveState(); showToast('Statut mis à jour.'); }
+    function deleteTrackingItem(id) { state.tracking = state.tracking.filter(t => t.id !== id); saveState(); renderTracking(); renderDeadlines30(); renderVeille(); renderDashboardMiniPreviews(); renderKPIs(); showToast('Entrée supprimée.'); }
     function renderTracking() {
       const q = (document.getElementById('searchTracking')?.value || '').trim().toLowerCase();
       const cat = document.getElementById('filterCategory').value;
       const st = document.getElementById('filterStatus').value;
       const pr = document.getElementById('filterPriority')?.value || 'all';
+      const scopeBtn = document.getElementById('trackingScopeBtn');
+      if (scopeBtn) scopeBtn.textContent = state.trackingScope === 'all' ? 'Tout voir (actifs)' : '30 prochaines actives';
 
-      const priorityStyles = {
-        'Haute': 'bg-rose-100 text-rose-800 border-rose-200',
-        'Moyenne': 'bg-amber-100 text-amber-800 border-amber-200',
-        'Basse': 'bg-emerald-100 text-emerald-800 border-emerald-200'
-      };
-      const rowBorderStyles = {
-        'Haute': 'border-l-4 border-l-rose-500',
-        'Moyenne': 'border-l-4 border-l-amber-400',
-        'Basse': 'border-l-4 border-l-emerald-500'
-      };
+      const priorityStyles = { 'Haute': 'bg-rose-100 text-rose-800 border-rose-200', 'Moyenne': 'bg-amber-100 text-amber-800 border-amber-200', 'Basse': 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+      const rowBorderStyles = { 'Haute': 'border-l-4 border-l-rose-500', 'Moyenne': 'border-l-4 border-l-amber-400', 'Basse': 'border-l-4 border-l-emerald-500' };
 
-      const rows = [...state.tracking]
-        .sort((a, b) => a.date.localeCompare(b.date))
-        .filter(r => {
-          const itemPr = r.priority || 'Moyenne';
-          const matchCat = cat === 'all' || r.category === cat;
-          const matchSt = st === 'all' || r.status === st;
-          const matchPr = pr === 'all' || itemPr === pr;
-          const matchQ = !q || `${r.title} ${r.category} ${r.type} ${r.notes} ${itemPr}`.toLowerCase().includes(q);
-          return matchCat && matchSt && matchPr && matchQ;
-        });
+      let rows = [...state.tracking].sort((a, b) => {
+        if (a.id === lastTransferredId) return -1;
+        if (b.id === lastTransferredId) return 1;
+        return a.date.localeCompare(b.date);
+      }).filter(r => {
+        const itemPr = r.priority || 'Moyenne';
+        return (cat === 'all' || r.category === cat)
+          && (st === 'all' || r.status === st)
+          && (pr === 'all' || itemPr === pr)
+          && (!q || `${r.title} ${r.category} ${r.type} ${r.notes} ${itemPr}`.toLowerCase().includes(q));
+      });
+
+      if (state.trackingScope === 'next30') {
+        rows = rows.filter(r => { const diff = daysFromRef(r.date); return diff >= 0 && diff <= 30; }).slice(0, 30);
+      }
+
+      const badge = document.getElementById('tracking-count-badge');
+      if (badge) badge.textContent = `${rows.length} affichées / ${state.tracking.length} total`;
 
       const statuses = ['En préparation', 'À soumettre', 'Confirmé', 'En attente validation', 'Soumis'];
       const priorities = ['Haute', 'Moyenne', 'Basse'];
-
       document.getElementById('tracking-tbody').innerHTML = rows.length
         ? rows.map(r => {
             const p = r.priority || 'Moyenne';
-            const pClass = priorityStyles[p] || priorityStyles['Moyenne'];
-            const bClass = rowBorderStyles[p] || rowBorderStyles['Moyenne'];
+            const isNew = r.id === lastTransferredId;
             return `
-              <tr class="hover:bg-ivory/70 ${bClass}">
+              <tr class="hover:bg-ivory/70 ${rowBorderStyles[p] || ''} ${isNew ? 'bg-pink-50/90' : ''}">
                 <td class="py-3 pl-3 pr-3 whitespace-nowrap text-slateInk">${formatDateFr(r.date)}</td>
-                <td class="py-3 px-3 font-medium text-navy">${escapeHtml(r.title)}</td>
-                <td class="py-3 px-3">
-                  <select onchange="updateTrackingPriority('${r.id}', this.value)" class="rounded-full border px-2.5 py-1 text-xs font-semibold ${pClass}">
-                    ${priorities.map(prOpt => `<option value="${prOpt}" ${p === prOpt ? 'selected' : ''}>${prOpt}</option>`).join('')}
-                  </select>
-                </td>
+                <td class="py-3 px-3 font-medium text-navy">${escapeHtml(r.title)} ${isNew ? '<span class="ml-1.5 rounded-full bg-pink-600 px-2 py-0.5 text-[10px] font-bold text-white">Nouveau transfert</span>' : ''}</td>
+                <td class="py-3 px-3"><select onchange="updateTrackingPriority('${r.id}', this.value)" class="rounded-full border px-2.5 py-1 text-xs font-semibold ${priorityStyles[p] || priorityStyles['Moyenne']}">${priorities.map(prOpt => `<option value="${prOpt}" ${p === prOpt ? 'selected' : ''}>${prOpt}</option>`).join('')}</select></td>
                 <td class="py-3 px-3 text-xs font-semibold text-teal">${escapeHtml(r.category)}</td>
                 <td class="py-3 px-3 text-xs text-slateInk">${escapeHtml(r.type || '')}</td>
-                <td class="py-3 px-3">
-                  <select onchange="updateTrackingStatus('${r.id}', this.value)" class="rounded-lg border border-borderWarm bg-white px-2.5 py-1 text-xs font-medium">
-                    ${statuses.map(s => `<option value="${s}" ${r.status === s ? 'selected' : ''}>${s}</option>`).join('')}
-                  </select>
-                </td>
+                <td class="py-3 px-3"><select onchange="updateTrackingStatus('${r.id}', this.value)" class="rounded-lg border border-borderWarm bg-white px-2.5 py-1 text-xs font-medium">${statuses.map(s => `<option value="${s}" ${r.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
                 <td class="py-3 px-3 text-xs text-muted">${escapeHtml(r.notes || '')}</td>
-                <td class="py-3 pl-3 text-right">
-                  <button type="button" onclick="deleteTrackingItem('${r.id}')" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50">Supprimer</button>
-                </td>
-              </tr>
-            `;
+                <td class="py-3 pl-3 text-right"><button type="button" onclick="deleteTrackingItem('${r.id}')" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50">Supprimer</button></td>
+              </tr>`;
           }).join('')
         : `<tr><td colspan="8" class="py-6 text-center text-sm text-muted">Aucune entrée correspondante.</td></tr>`;
     }
-
-    function updateChapterProgress(id, val) {
-      const ch = state.chapters.find(c => c.id === id);
-      if (!ch) return;
-      ch.progress = Math.max(0, Math.min(100, Number(val)));
-      saveState();
-      renderChapters();
-      renderKPIs();
-    }
-
+    function updateChapterProgress(id, val) { const ch = state.chapters.find(c => c.id === id); if (!ch) return; ch.progress = Math.max(0, Math.min(100, Number(val))); saveState(); renderChapters(); renderKPIs(); }
     function renderChapters() {
-      const avg = Math.round(
-        state.chapters.reduce((acc, c) => acc + Number(c.progress || 0), 0) / Math.max(1, state.chapters.length)
-      );
+      const avg = Math.round(state.chapters.reduce((acc, c) => acc + Number(c.progress || 0), 0) / Math.max(1, state.chapters.length));
       document.getElementById('chapters-avg-badge').textContent = `Moyenne : ${avg}%`;
-
       document.getElementById('chapters-list').innerHTML = state.chapters.map(c => `
         <div class="rounded-xl border border-borderWarm bg-ivory p-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1033,594 +800,139 @@
             </div>
           </div>
           <input type="range" min="0" max="100" value="${c.progress}" style="--pct: ${c.progress}%" oninput="updateChapterProgress('${c.id}', this.value)" class="grad-slider mt-3 w-full" />
-        </div>
-      `).join('');
+        </div>`).join('');
     }
-
     function toggleDailyCheck(dateStr) {
       state.dailyChecks[dateStr] = !state.dailyChecks[dateStr];
-      saveState();
-      renderDailyTracker();
-      renderKPIs();
-      if (state.dailyChecks[dateStr]) {
-        triggerPartyEmoji();
-        showToast('🎉 Séance d’1h validée !');
-      } else {
-        showToast('Validation retirée.');
-      }
+      saveState(); renderDailyTracker(); renderKPIs();
+      if (state.dailyChecks[dateStr]) { triggerPartyEmoji(); showToast('🎉 Séance d’1h validée !'); } else { showToast('Validation retirée.'); }
     }
-
     function triggerPartyEmoji() {
       const burst = document.createElement('div');
-      burst.className = 'party-burst';
-      burst.setAttribute('aria-hidden', 'true');
-      burst.textContent = '🎉';
-      document.body.appendChild(burst);
-      setTimeout(() => burst.remove(), 1200);
+      burst.className = 'party-burst'; burst.setAttribute('aria-hidden', 'true'); burst.textContent = '🎉';
+      document.body.appendChild(burst); setTimeout(() => burst.remove(), 1200);
     }
-
     function renderDailyTracker() {
       const { days, streak, doneTotal } = computeDailyStats();
       document.getElementById('streak-badge').textContent = `Série : ${streak} j`;
-
       const todayBtn = document.getElementById('today-check-btn');
       const todayDone = Boolean(state.dailyChecks[getTodayStr()]);
       todayBtn.textContent = todayDone ? "✓ 1h validée aujourd'hui" : "Valider aujourd'hui (1h)";
-      todayBtn.className = todayDone
-        ? 'rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navyLight transition'
-        : 'rounded-xl bg-teal px-4 py-2 text-xs font-semibold text-white hover:opacity-95 transition';
-
+      todayBtn.className = todayDone ? 'rounded-xl bg-navy px-4 py-2 text-xs font-semibold text-white hover:bg-navyLight transition' : 'rounded-xl bg-teal px-4 py-2 text-xs font-semibold text-white hover:opacity-95 transition';
       document.getElementById('daily-tracker-grid').innerHTML = days.map(d => `
-        <button type="button" onclick="toggleDailyCheck('${d.iso}')" title="${d.iso}" class="flex flex-col items-center justify-center rounded-xl border p-2 text-xs transition ${
-          d.done
-            ? 'border-pink-400 bg-pink-50 text-pink-900 font-semibold shadow-sm'
-            : d.isToday
-              ? 'border-navy bg-white text-navy font-semibold hover:bg-ivory'
-              : 'border-borderWarm bg-ivory text-muted hover:border-teal/50'
-        }">
-          <span class="uppercase text-[10px] opacity-80">${d.label}</span>
-          <span class="mt-0.5 text-sm leading-tight">${d.dayNum}</span>
-          <span class="mt-1 inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold ${
-            d.done
-              ? 'bg-pink-200/80 text-pink-700'
-              : 'text-muted/70'
-          }">${d.done ? '✓ OK' : '·'}</span>
-        </button>
-      `).join('');
-
-      document.getElementById('daily-tracker-summary').textContent =
-        `${doneTotal} jour(s) validé(s) sur les 14 derniers jours (série actuelle : ${streak} j).`;
+        <button type="button" onclick="toggleDailyCheck('${d.iso}')" title="${d.iso}" class="flex flex-col items-center justify-center rounded-xl border p-2 text-xs transition ${d.done ? 'border-pink-400 bg-pink-50 text-pink-900 font-semibold shadow-sm' : d.isToday ? 'border-navy bg-white text-navy font-semibold hover:bg-ivory' : 'border-borderWarm bg-ivory text-muted hover:border-teal/50'}">
+          <span class="uppercase text-[10px] opacity-80">${d.label}</span><span class="mt-0.5 text-sm leading-tight">${d.dayNum}</span>
+          <span class="mt-1 inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold ${d.done ? 'bg-pink-200/80 text-pink-700' : 'text-muted/70'}">${d.done ? '✓ OK' : '·'}</span>
+        </button>`).join('');
+      document.getElementById('daily-tracker-summary').textContent = `${doneTotal} jour(s) validé(s) sur les 14 derniers jours (série actuelle : ${streak} j).`;
     }
-
-    function addTodoItem(e) {
-      e.preventDefault();
-      const input = document.getElementById('todoInput');
-      const text = input.value.trim();
-      if (!text) return;
-      state.todos.push({ id: 'td_' + Date.now(), text, done: false });
-      input.value = '';
-      saveState();
-      renderTodos();
-      renderKPIs();
-      showToast('Tâche ajoutée.');
-    }
-
-    function toggleTodo(id) {
-      const item = state.todos.find(t => t.id === id);
-      if (!item) return;
-      item.done = !item.done;
-      saveState();
-      renderTodos();
-      renderKPIs();
-    }
-
-    function deleteTodo(id) {
-      state.todos = state.todos.filter(t => t.id !== id);
-      saveState();
-      renderTodos();
-      renderKPIs();
-      showToast('Tâche supprimée.');
-    }
-
+    function addTodoItem(e) { e.preventDefault(); const input = document.getElementById('todoInput'); const text = input.value.trim(); if (!text) return; state.todos.push({ id: 'td_' + Date.now(), text, done: false }); input.value = ''; saveState(); renderTodos(); renderKPIs(); showToast('Tâche ajoutée.'); }
+    function toggleTodo(id) { const item = state.todos.find(t => t.id === id); if (!item) return; item.done = !item.done; saveState(); renderTodos(); renderKPIs(); }
+    function deleteTodo(id) { state.todos = state.todos.filter(t => t.id !== id); saveState(); renderTodos(); renderKPIs(); showToast('Tâche supprimée.'); }
     function renderTodos() {
       const doneCount = state.todos.filter(t => t.done).length;
       document.getElementById('todos-count-badge').textContent = `${doneCount} / ${state.todos.length} faites`;
-
-      document.getElementById('todos-list').innerHTML = state.todos.map(t => `
-        <div class="flex items-center justify-between gap-3 rounded-xl border border-borderWarm bg-ivory px-4 py-3">
-          <label class="flex flex-1 cursor-pointer items-center gap-3">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo('${t.id}')" class="h-4 w-4 rounded accent-teal" />
-            <span class="text-sm ${t.done ? 'line-through text-muted' : 'font-medium text-navy'}">${escapeHtml(t.text)}</span>
-          </label>
-          <button type="button" onclick="deleteTodo('${t.id}')" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50">Supprimer</button>
-        </div>
-      `).join('');
+      document.getElementById('todos-list').innerHTML = state.todos.map(t => `<div class="flex items-center justify-between gap-3 rounded-xl border border-borderWarm bg-ivory px-4 py-3"><label class="flex flex-1 cursor-pointer items-center gap-3"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo('${t.id}')" class="h-4 w-4 rounded accent-teal" /><span class="text-sm ${t.done ? 'line-through text-muted' : 'font-medium text-navy'}">${escapeHtml(t.text)}</span></label><button type="button" onclick="deleteTodo('${t.id}')" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50">Supprimer</button></div>`).join('');
     }
-
-    function quickAddThesisBlock() {
-      switchTab('planning');
-      document.getElementById('plType').value = 'Temps dédié thèse';
-      document.getElementById('plDate').value = '2026-12-22';
-      document.getElementById('plTime').value = '09:00–12:00';
-      document.getElementById('plTitle').value = 'Bloc thèse (à ajuster après planning perso)';
-      document.getElementById('plTitle').focus();
-    }
-
-    function clearPlanningSlots() {
-      state.planning = [];
-      saveState();
-      renderPlanning();
-      renderDashboardMiniPreviews();
-      showToast('Tous les créneaux ont été effacés.');
-    }
-
-    function addPlanningSlot(e) {
-      e.preventDefault();
-      state.planning.push({
-        id: 'p_' + Date.now(),
-        type: document.getElementById('plType').value,
-        date: document.getElementById('plDate').value,
-        time: document.getElementById('plTime').value.trim() || 'À définir',
-        title: document.getElementById('plTitle').value.trim()
-      });
-      saveState();
-      e.target.reset();
-      renderPlanning();
-      renderDashboardMiniPreviews();
-      showToast('Créneau ajouté.');
-    }
-
-    function editPlanningSlot(id) {
-      const slot = state.planning.find(p => p.id === id);
-      if (!slot) return;
-      switchTab('planning');
-      document.getElementById('plType').value = slot.type;
-      document.getElementById('plDate').value = slot.date;
-      document.getElementById('plTime').value = slot.time;
-      document.getElementById('plTitle').value = slot.title;
-      state.planning = state.planning.filter(p => p.id !== id);
-      saveState();
-      renderPlanning();
-      renderDashboardMiniPreviews();
-      showToast('Créneau chargé dans le formulaire pour modification.');
-    }
-
-    function deletePlanningSlot(id) {
-      state.planning = state.planning.filter(p => p.id !== id);
-      saveState();
-      renderPlanning();
-      renderDashboardMiniPreviews();
-      showToast('Créneau supprimé.');
-    }
-
-    function setPlanningFilter(type) {
-      state.planningFilter = type;
-      saveState();
-      renderPlanning();
-    }
-
-    function getMondayOfWeek(dateStr) {
-      const d = new Date(`${dateStr}T00:00:00`);
-      const day = d.getDay();
-      const diff = day === 0 ? -6 : 1 - day;
-      d.setDate(d.getDate() + diff);
-      return d.toISOString().slice(0, 10);
-    }
-
-    function shiftWeek(deltaDays) {
-      const base = new Date(`${getMondayOfWeek(state.weekStart || '2026-12-21')}T00:00:00`);
-      base.setDate(base.getDate() + deltaDays);
-      state.weekStart = base.toISOString().slice(0, 10);
-      saveState();
-      renderPlanning();
-      renderDashboardMiniPreviews();
-    }
-
-    function resetWeekToRef() {
-      state.weekStart = '2026-12-21';
-      saveState();
-      renderPlanning();
-      renderDashboardMiniPreviews();
-    }
-
-    function parseStartHour(timeStr) {
-      const match = String(timeStr || '').match(/(\d{1,2})[:h]/);
-      return match ? Number(match[1]) : null;
-    }
-
-    function quickAddAtSlot(dateStr, hour) {
-      const hh = String(hour).padStart(2, '0');
-      const nextHh = String(Math.min(22, hour + 1)).padStart(2, '0');
-      document.getElementById('plDate').value = dateStr;
-      document.getElementById('plTime').value = `${hh}:00–${nextHh}:00`;
-      const titleInput = document.getElementById('plTitle');
-      if (document.getElementById('plType').value === 'Temps dédié thèse' && !titleInput.value) {
-        titleInput.value = 'Temps dédié thèse';
-      }
-      titleInput.focus();
-      showToast(`Créneau ${formatDateFr(dateStr)} · ${hh}:00 prêt à enregistrer.`);
-    }
-
+    function quickAddThesisBlock() { switchTab('planning'); document.getElementById('plType').value = 'Temps dédié thèse'; document.getElementById('plDate').value = '2026-12-22'; document.getElementById('plTime').value = '09:00–12:00'; document.getElementById('plTitle').value = 'Bloc thèse (à ajuster après planning perso)'; document.getElementById('plTitle').focus(); }
+    function clearPlanningSlots() { state.planning = []; saveState(); renderPlanning(); renderDashboardMiniPreviews(); showToast('Tous les créneaux ont été effacés.'); }
+    function addPlanningSlot(e) { e.preventDefault(); state.planning.push({ id: 'p_' + Date.now(), type: document.getElementById('plType').value, date: document.getElementById('plDate').value, time: document.getElementById('plTime').value.trim() || 'À définir', title: document.getElementById('plTitle').value.trim() }); saveState(); e.target.reset(); renderPlanning(); renderDashboardMiniPreviews(); showToast('Créneau ajouté.'); }
+    function editPlanningSlot(id) { const slot = state.planning.find(p => p.id === id); if (!slot) return; switchTab('planning'); document.getElementById('plType').value = slot.type; document.getElementById('plDate').value = slot.date; document.getElementById('plTime').value = slot.time; document.getElementById('plTitle').value = slot.title; state.planning = state.planning.filter(p => p.id !== id); saveState(); renderPlanning(); renderDashboardMiniPreviews(); showToast('Créneau chargé dans le formulaire.'); }
+    function deletePlanningSlot(id) { state.planning = state.planning.filter(p => p.id !== id); saveState(); renderPlanning(); renderDashboardMiniPreviews(); showToast('Créneau supprimé.'); }
+    function setPlanningFilter(type) { state.planningFilter = type; saveState(); renderPlanning(); }
+    function getMondayOfWeek(dateStr) { const d = new Date(`${dateStr}T00:00:00`); const day = d.getDay(); d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day)); return d.toISOString().slice(0, 10); }
+    function shiftWeek(deltaDays) { const base = new Date(`${getMondayOfWeek(state.weekStart || '2026-12-21')}T00:00:00`); base.setDate(base.getDate() + deltaDays); state.weekStart = base.toISOString().slice(0, 10); saveState(); renderPlanning(); renderDashboardMiniPreviews(); }
+    function resetWeekToRef() { state.weekStart = '2026-12-21'; saveState(); renderPlanning(); renderDashboardMiniPreviews(); }
+    function parseStartHour(timeStr) { const m = String(timeStr || '').match(/(\d{1,2})[:h]/); return m ? Number(m[1]) : null; }
+    function quickAddAtSlot(dateStr, hour) { const hh = String(hour).padStart(2, '0'); document.getElementById('plDate').value = dateStr; document.getElementById('plTime').value = `${hh}:00–${String(Math.min(22, hour + 1)).padStart(2, '0')}:00`; document.getElementById('plTitle').focus(); showToast(`Créneau ${formatDateFr(dateStr)} · ${hh}:00 prêt.`); }
     function renderPlanning() {
-      const types = [
-        'all',
-        'Temps dédié thèse',
-        'Encadrement (Pr. Bouaziz)',
-        'Encadrement (Prof de soutien)',
-        "Surveillance d'examen",
-        'RDV élèves',
-        'Conférence'
-      ];
-
-      document.getElementById('planning-filters').innerHTML = types.map(t => {
-        const active = state.planningFilter === t;
-        const label = t === 'all' ? 'Tous les créneaux' : t;
-        return `<button type="button" onclick="setPlanningFilter('${t.replace(/'/g, "\\'")}')" class="rounded-xl px-3 py-1.5 text-xs font-semibold transition ${active ? 'bg-navy text-white' : 'border border-borderWarm bg-white text-muted hover:text-navy'}">${label}</button>`;
-      }).join('');
-
-      const colors = {
-        'Temps dédié thèse': 'bg-tealSoft text-teal border-teal/40',
-        'Encadrement (Pr. Bouaziz)': 'bg-indigo-50 text-indigo-800 border-indigo-200',
-        'Encadrement (Prof de soutien)': 'bg-purple-50 text-purple-800 border-purple-200',
-        "Surveillance d'examen": 'bg-amber-50 text-amber-800 border-amber-200',
-        'RDV élèves': 'bg-sky-50 text-sky-800 border-sky-200',
-        'Conférence': 'bg-slate-100 text-slate-800 border-slate-200'
-      };
-
-      const list = [...state.planning]
-        .filter(p => state.planningFilter === 'all' || p.type === state.planningFilter)
-        .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
-
+      const types = ['all', 'Temps dédié thèse', 'Encadrement (Pr. Bouaziz)', 'Encadrement (Prof de soutien)', "Surveillance d'examen", 'RDV élèves', 'Conférence'];
+      document.getElementById('planning-filters').innerHTML = types.map(t => `<button type="button" onclick="setPlanningFilter('${t.replace(/'/g, "\\'")}')" class="rounded-xl px-3 py-1.5 text-xs font-semibold transition ${state.planningFilter === t ? 'bg-navy text-white' : 'border border-borderWarm bg-white text-muted hover:text-navy'}">${t === 'all' ? 'Tous les créneaux' : t}</button>`).join('');
+      const colors = { 'Temps dédié thèse': 'bg-tealSoft text-teal border-teal/40', 'Encadrement (Pr. Bouaziz)': 'bg-indigo-50 text-indigo-800 border-indigo-200', 'Encadrement (Prof de soutien)': 'bg-purple-50 text-purple-800 border-purple-200', "Surveillance d'examen": 'bg-amber-50 text-amber-800 border-amber-200', 'RDV élèves': 'bg-sky-50 text-sky-800 border-sky-200', 'Conférence': 'bg-slate-100 text-slate-800 border-slate-200' };
+      const list = [...state.planning].filter(p => state.planningFilter === 'all' || p.type === state.planningFilter).sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
       const mondayIso = getMondayOfWeek(state.weekStart || '2026-12-21');
       const mondayDate = new Date(`${mondayIso}T00:00:00`);
-      const weekDays = Array.from({ length: 7 }, (_, i) => {
-        const d = new Date(mondayDate);
-        d.setDate(mondayDate.getDate() + i);
-        const iso = d.toISOString().slice(0, 10);
-        const label = d.toLocaleDateString('fr-FR', { weekday: 'long' });
-        const shortDate = d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
-        return { iso, label: label.charAt(0).toUpperCase() + label.slice(1), shortDate };
-      });
-
-      const sundayDate = new Date(mondayDate);
-      sundayDate.setDate(mondayDate.getDate() + 6);
-      document.getElementById('week-range-label').textContent =
-        `Semaine du ${mondayDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} au ${sundayDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}`;
-
-      const dayThemes = [
-        'bg-pink-100/80 text-pink-900',
-        'bg-rose-100/80 text-rose-900',
-        'bg-fuchsia-100/75 text-fuchsia-900',
-        'bg-purple-100/75 text-purple-900',
-        'bg-amber-100/75 text-amber-900',
-        'bg-pink-200/70 text-pink-950',
-        'bg-rose-200/70 text-rose-950'
-      ];
+      const weekDays = Array.from({ length: 7 }, (_, i) => { const d = new Date(mondayDate); d.setDate(mondayDate.getDate() + i); const lbl = d.toLocaleDateString('fr-FR', { weekday: 'long' }); return { iso: d.toISOString().slice(0, 10), label: lbl.charAt(0).toUpperCase() + lbl.slice(1), shortDate: d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) }; });
+      const sundayDate = new Date(mondayDate); sundayDate.setDate(mondayDate.getDate() + 6);
+      document.getElementById('week-range-label').textContent = `Semaine du ${mondayDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} au ${sundayDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+      const dayThemes = ['bg-pink-100/80 text-pink-900', 'bg-rose-100/80 text-rose-900', 'bg-fuchsia-100/75 text-fuchsia-900', 'bg-purple-100/75 text-purple-900', 'bg-amber-100/75 text-amber-900', 'bg-pink-200/70 text-pink-950', 'bg-rose-200/70 text-rose-950'];
       const dayEmojis = ['🌸', '🌷', '🎀', '🦋', '✨', '🍓', '👑'];
-
-      document.getElementById('timetable-header').innerHTML = `
-        <th class="w-12 border-r border-borderWarm px-1.5 py-1 font-semibold text-[10px] bg-pink-50/80 text-pink-800">H ✨</th>
-        ${weekDays.map((day, idx) => `
-          <th class="border-r border-borderWarm px-1 py-1 text-center font-semibold last:border-r-0 ${dayThemes[idx % dayThemes.length]}">
-            <div class="truncate">${dayEmojis[idx % dayEmojis.length]} ${day.label.slice(0, 3)}.</div>
-            <div class="text-[9px] font-normal opacity-80">${day.shortDate}</div>
-          </th>
-        `).join('')}
-      `;
-
-      const hours = Array.from({ length: 17 }, (_, idx) => idx + 6);
-      const colSoftBg = [
-        'bg-pink-50/35',
-        'bg-rose-50/35',
-        'bg-fuchsia-50/30',
-        'bg-purple-50/30',
-        'bg-amber-50/35',
-        'bg-pink-100/35',
-        'bg-rose-100/35'
-      ];
-      document.getElementById('timetable-body').innerHTML = hours.map(hour => {
+      document.getElementById('timetable-header').innerHTML = `<th class="w-12 border-r border-borderWarm px-1.5 py-1 font-semibold text-[10px] bg-pink-50/80 text-pink-800">H ✨</th>` + weekDays.map((day, idx) => `<th class="border-r border-borderWarm px-1 py-1 text-center font-semibold last:border-r-0 ${dayThemes[idx % 7]}"><div class="truncate">${dayEmojis[idx % 7]} ${day.label.slice(0, 3)}.</div><div class="text-[9px] font-normal opacity-80">${day.shortDate}</div></th>`).join('');
+      const colSoftBg = ['bg-pink-50/35', 'bg-rose-50/35', 'bg-fuchsia-50/30', 'bg-purple-50/30', 'bg-amber-50/35', 'bg-pink-100/35', 'bg-rose-100/35'];
+      document.getElementById('timetable-body').innerHTML = Array.from({ length: 17 }, (_, i) => i + 6).map(hour => {
         const hh = String(hour).padStart(2, '0');
-        const cells = weekDays.map((day, idx) => {
+        return `<tr><td class="border-r border-borderWarm bg-pink-50/70 px-1.5 py-0.5 text-[10px] font-semibold text-pink-900 whitespace-nowrap">${hh}h</td>` + weekDays.map((day, idx) => {
           const matching = list.filter(slot => slot.date === day.iso && parseStartHour(slot.time) === hour);
-          const slotHtml = matching.map(slot => {
-            const c = colors[slot.type] || 'bg-pink-100 text-pink-900 border-pink-300';
-            return `
-              <div class="group relative truncate rounded border px-1 py-0.5 text-[9px] leading-none ${c}" title="${escapeHtml(slot.title)} (${escapeHtml(slot.type)} · ${escapeHtml(slot.time)})">
-                <span class="font-semibold pr-2.5">${escapeHtml(slot.title)}</span>
-                <button type="button" onclick="event.stopPropagation(); deletePlanningSlot('${slot.id}')" title="Supprimer" class="absolute right-0.5 top-0 text-[9px] font-bold opacity-70 hover:opacity-100">×</button>
-              </div>
-            `;
-          }).join('');
-
-          return `
-            <td onclick="quickAddAtSlot('${day.iso}', ${hour})" title="Cliquer pour ajouter un créneau à ${hh}:00" class="h-7 cursor-pointer border-r border-borderWarm p-0.5 align-middle transition hover:bg-pink-100/60 last:border-r-0 ${colSoftBg[idx % colSoftBg.length]}">
-              <div class="flex flex-col gap-0.5">${slotHtml}</div>
-            </td>
-          `;
-        }).join('');
-
-        return `
-          <tr>
-            <td class="border-r border-borderWarm bg-pink-50/70 px-1.5 py-0.5 text-[10px] font-semibold text-pink-900 whitespace-nowrap">${hh}h</td>
-            ${cells}
-          </tr>
-        `;
+          const slotHtml = matching.map(slot => `<div class="group relative truncate rounded border px-1 py-0.5 text-[9px] leading-none ${colors[slot.type] || 'bg-pink-100 text-pink-900 border-pink-300'}"><span class="font-semibold pr-2.5">${escapeHtml(slot.title)}</span><button type="button" onclick="event.stopPropagation(); deletePlanningSlot('${slot.id}')" class="absolute right-0.5 top-0 text-[9px] font-bold opacity-70 hover:opacity-100">×</button></div>`).join('');
+          return `<td onclick="quickAddAtSlot('${day.iso}', ${hour})" class="h-7 cursor-pointer border-r border-borderWarm p-0.5 align-middle transition hover:bg-pink-100/60 last:border-r-0 ${colSoftBg[idx % 7]}"><div class="flex flex-col gap-0.5">${slotHtml}</div></td>`;
+        }).join('') + `</tr>`;
       }).join('');
-
-      document.getElementById('planning-list').innerHTML = list.map(p => `
-        <div class="flex items-start justify-between gap-3 rounded-xl border border-borderWarm bg-ivory p-4">
-          <div>
-            <span class="inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${colors[p.type] || 'bg-slate-100 text-slate-700'}">${escapeHtml(p.type)}</span>
-            <p class="mt-2 text-xs font-semibold text-muted">${formatDateFr(p.date)} · ${escapeHtml(p.time)}</p>
-            <h4 class="mt-0.5 font-semibold text-navy">${escapeHtml(p.title)}</h4>
-          </div>
-          <div class="flex shrink-0 gap-1">
-            <button type="button" onclick="editPlanningSlot('${p.id}')" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-navy hover:bg-white">Modifier</button>
-            <button type="button" onclick="deletePlanningSlot('${p.id}')" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50">Supprimer</button>
-          </div>
-        </div>
-      `).join('');
+      document.getElementById('planning-list').innerHTML = list.map(p => `<div class="flex items-start justify-between gap-3 rounded-xl border border-borderWarm bg-ivory p-4"><div><span class="inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${colors[p.type] || 'bg-slate-100 text-slate-700'}">${escapeHtml(p.type)}</span><p class="mt-2 text-xs font-semibold text-muted">${formatDateFr(p.date)} · ${escapeHtml(p.time)}</p><h4 class="mt-0.5 font-semibold text-navy">${escapeHtml(p.title)}</h4></div><div class="flex shrink-0 gap-1"><button type="button" onclick="editPlanningSlot('${p.id}')" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-navy hover:bg-white">Modifier</button><button type="button" onclick="deletePlanningSlot('${p.id}')" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50">Supprimer</button></div></div>`).join('');
     }
-
     function addVeilleFinding(e) {
       e.preventDefault();
       const dateVal = document.getElementById('vfDate').value;
-      state.veille.unshift({
-        name: document.getElementById('vfName').value.trim(),
-        publisher: document.getElementById('vfPublisher').value.trim(),
-        deadline: dateVal,
-        deadlineLabel: formatDateFr(dateVal),
-        category: document.getElementById('vfCategory').value,
-        type: document.getElementById('vfCategory').value === 'Revues Scopus' ? 'Article / SI' : 'Communication',
-        relevance: 'Moyenne',
-        notes: document.getElementById('vfNotes').value.trim() || 'Nouvelle trouvaille de veille.',
-        url: 'https://www.scopus.com/'
-      });
-      saveState();
-      e.target.reset();
-      document.getElementById('vfDate').value = '2027-03-15';
-      renderVeille();
-      renderDashboardMiniPreviews();
-      showToast('Nouvelle veille accumulée.');
+      state.veille.unshift({ name: document.getElementById('vfName').value.trim(), publisher: document.getElementById('vfPublisher').value.trim(), deadline: dateVal, deadlineLabel: formatDateFr(dateVal), category: document.getElementById('vfCategory').value, type: document.getElementById('vfCategory').value === 'Revues Scopus' ? 'Article / SI' : 'Communication', relevance: 'Moyenne', notes: document.getElementById('vfNotes').value.trim() || 'Nouvelle trouvaille de veille.', url: 'https://www.scopus.com/' });
+      saveState(); e.target.reset(); document.getElementById('vfDate').value = '2027-03-15'; renderVeille(); renderDashboardMiniPreviews(); showToast('Nouvelle veille accumulée.');
     }
-
-    function updateVeilleRelevance(index, relevance) {
-      if (!state.veille[index]) return;
-      state.veille[index].relevance = relevance;
-      saveState();
-      renderVeille();
-      showToast(`Pertinence réglée sur ${relevance}.`);
-    }
-
+    function updateVeilleRelevance(index, relevance) { if (!state.veille[index]) return; state.veille[index].relevance = relevance; saveState(); renderVeille(); showToast(`Pertinence réglée sur ${relevance}.`); }
     function addVeilleToTracking(index) {
       const v = state.veille[index];
       if (!v) return;
       const priority = v.relevance || 'Moyenne';
+      state.veille.splice(index, 1);
       if (isAlreadyInTracking(v)) {
-        state.veille.splice(index, 1);
-        saveState();
-        renderVeille();
-        renderDashboardMiniPreviews();
+        saveState(); renderVeille(); renderDashboardMiniPreviews();
         showToast(`${v.name} était déjà dans le suivi (retiré de la veille).`);
         return;
       }
-      state.tracking.push({
-        id: 't_' + Date.now(),
-        date: v.deadline,
-        title: v.name,
-        category: v.category,
-        type: v.type,
-        priority,
-        status: 'En préparation',
-        notes: `${v.publisher} · ${v.notes}`
-      });
+      const newEntry = { id: 't_' + Date.now(), date: v.deadline, title: v.name, category: v.category, type: v.type, priority, status: 'En préparation', notes: `${v.publisher} · ${v.notes}` };
+      state.tracking.push(newEntry);
       state.tracking = dedupeTracking(state.tracking);
-      state.veille.splice(index, 1);
+      lastTransferredId = newEntry.id;
+      state.trackingScope = 'all';
+      document.getElementById('searchTracking').value = '';
+      document.getElementById('filterCategory').value = 'all';
+      document.getElementById('filterStatus').value = 'all';
+      document.getElementById('filterPriority').value = 'all';
       saveState();
-      renderTracking();
-      renderDeadlines30();
-      renderVeille();
-      renderDashboardMiniPreviews();
-      renderKPIs();
-      showToast(`${v.name} transféré vers le suivi (${priority}) et retiré de la veille.`);
+      renderTracking(); renderDeadlines30(); renderVeille(); renderDashboardMiniPreviews(); renderKPIs();
+      switchTab('tracking');
+      showToast(`${v.name} transféré en tête du suivi et retiré de la veille.`);
     }
-
     function renderVeille() {
       const container = document.getElementById('veille-cards');
-      if (!state.veille.length) {
-        container.innerHTML = `<div class="col-span-full rounded-xl border border-borderWarm bg-ivory p-6 text-center text-sm text-muted">Aucune nouvelle veille en attente. Les prochaines trouvailles s'accumuleront ici.</div>`;
-        return;
-      }
-      const relStyles = {
-        'Haute': 'bg-rose-50 text-rose-800 border-rose-200',
-        'Moyenne': 'bg-amber-50 text-amber-800 border-amber-200',
-        'Basse': 'bg-emerald-50 text-emerald-800 border-emerald-200'
-      };
+      const filteredVeille = state.veille.filter(v => !isAlreadyInTracking(v));
+      state.veille = filteredVeille;
+      if (!container.dataset.cleaned) { container.dataset.cleaned = '1'; saveState(); }
+      if (!state.veille.length) { container.innerHTML = `<div class="col-span-full rounded-xl border border-borderWarm bg-ivory p-6 text-center text-sm text-muted">Aucune nouvelle veille en attente.</div>`; return; }
+      const relStyles = { 'Haute': 'bg-rose-50 text-rose-800 border-rose-200', 'Moyenne': 'bg-amber-50 text-amber-800 border-amber-200', 'Basse': 'bg-emerald-50 text-emerald-800 border-emerald-200' };
       container.innerHTML = state.veille.map((v, idx) => {
-        const already = isAlreadyInTracking(v);
         const rel = v.relevance || 'Moyenne';
-        return `
-          <div class="flex flex-col justify-between rounded-xl border border-borderWarm bg-ivory p-4">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-teal">${escapeHtml(v.publisher)}</span>
-                <span class="rounded-full bg-navy px-2.5 py-0.5 text-xs font-semibold text-white">${escapeHtml(v.deadlineLabel)}</span>
-              </div>
-              <h3 class="mt-2 font-serif text-lg font-semibold text-navy">${escapeHtml(v.name)}</h3>
-              <p class="mt-1.5 text-xs text-slateInk/80">${escapeHtml(v.notes)}</p>
-              <div class="mt-3 flex items-center gap-2">
-                <label class="text-[11px] font-semibold text-muted">Pertinence :</label>
-                <select onchange="updateVeilleRelevance(${idx}, this.value)" class="rounded-lg border px-2 py-0.5 text-xs font-semibold ${relStyles[rel] || relStyles['Moyenne']}">
-                  <option value="Haute" ${rel === 'Haute' ? 'selected' : ''}>Haute</option>
-                  <option value="Moyenne" ${rel === 'Moyenne' ? 'selected' : ''}>Moyenne</option>
-                  <option value="Basse" ${rel === 'Basse' ? 'selected' : ''}>Basse</option>
-                </select>
-              </div>
-            </div>
-            <div class="mt-4 flex items-center justify-between gap-2 border-t border-borderWarm pt-3">
-              <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-navy underline hover:text-teal">Lien officiel</a>
-              ${already
-                ? `<button type="button" onclick="addVeilleToTracking(${idx})" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 transition">✓ Déjà suivi · Retirer</button>`
-                : `<button type="button" onclick="addVeilleToTracking(${idx})" class="rounded-lg bg-teal px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95 transition">Ajouter au suivi</button>`
-              }
-            </div>
-          </div>
-        `;
+        return `<div class="flex flex-col justify-between rounded-xl border border-borderWarm bg-ivory p-4"><div><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold text-teal">${escapeHtml(v.publisher)}</span><span class="rounded-full bg-navy px-2.5 py-0.5 text-xs font-semibold text-white">${escapeHtml(v.deadlineLabel)}</span></div><h3 class="mt-2 font-serif text-lg font-semibold text-navy">${escapeHtml(v.name)}</h3><p class="mt-1.5 text-xs text-slateInk/80">${escapeHtml(v.notes)}</p><div class="mt-3 flex items-center gap-2"><label class="text-[11px] font-semibold text-muted">Pertinence :</label><select onchange="updateVeilleRelevance(${idx}, this.value)" class="rounded-lg border px-2 py-0.5 text-xs font-semibold ${relStyles[rel] || relStyles['Moyenne']}"><option value="Haute" ${rel === 'Haute' ? 'selected' : ''}>Haute</option><option value="Moyenne" ${rel === 'Moyenne' ? 'selected' : ''}>Moyenne</option><option value="Basse" ${rel === 'Basse' ? 'selected' : ''}>Basse</option></select></div></div><div class="mt-4 flex items-center justify-between gap-2 border-t border-borderWarm pt-3"><a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-navy underline hover:text-teal">Lien officiel</a><button type="button" onclick="addVeilleToTracking(${idx})" class="rounded-lg bg-teal px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95 transition">Ajouter au suivi</button></div></div>`;
       }).join('');
     }
-
-    function getDailyQuoteIndex() {
-      const d = new Date(`${getTodayStr()}T00:00:00`);
-      const dayNumber = Math.floor(d.getTime() / (1000 * 60 * 60 * 24));
-      return (dayNumber + quoteOffset) % DAILY_QUOTES.length;
-    }
-
-    function renderDailyQuote() {
-      const el = document.getElementById('daily-quote-text');
-      if (el) el.textContent = DAILY_QUOTES[getDailyQuoteIndex()];
-    }
-
-    function cycleDailyQuote() {
-      quoteOffset = (quoteOffset + 1) % DAILY_QUOTES.length;
-      renderDailyQuote();
-      showToast('Nouvelle citation affichée ✨');
-    }
-
+    function renderDailyQuote() { const el = document.getElementById('daily-quote-text'); const d = new Date(`${getTodayStr()}T00:00:00`); if (el) el.textContent = DAILY_QUOTES[(Math.floor(d.getTime() / 86400000) + quoteOffset) % DAILY_QUOTES.length]; }
+    function cycleDailyQuote() { quoteOffset = (quoteOffset + 1) % DAILY_QUOTES.length; renderDailyQuote(); showToast('Nouvelle citation affichée ✨'); }
     function renderDashboardMiniPreviews() {
       const mondayIso = getMondayOfWeek(state.weekStart || '2026-12-21');
       const mondayDate = new Date(`${mondayIso}T00:00:00`);
       const dayEmojis = ['🌸', '🌷', '🎀', '🦋', '✨', '🍓', '👑'];
-      const dayThemes = [
-        'bg-pink-100/80 text-pink-900',
-        'bg-rose-100/80 text-rose-900',
-        'bg-fuchsia-100/75 text-fuchsia-900',
-        'bg-purple-100/75 text-purple-900',
-        'bg-amber-100/75 text-amber-900',
-        'bg-pink-200/70 text-pink-950',
-        'bg-rose-200/70 text-rose-950'
-      ];
-      const slotColors = {
-        'Temps dédié thèse': 'bg-pink-200 text-pink-950 border-pink-300',
-        'Encadrement (Pr. Bouaziz)': 'bg-indigo-100 text-indigo-900 border-indigo-200',
-        'Encadrement (Prof de soutien)': 'bg-purple-100 text-purple-900 border-purple-200',
-        "Surveillance d'examen": 'bg-amber-100 text-amber-900 border-amber-200',
-        'RDV élèves': 'bg-sky-100 text-sky-900 border-sky-200',
-        'Conférence': 'bg-rose-100 text-rose-900 border-rose-200'
-      };
-      const weekDays = Array.from({ length: 7 }, (_, i) => {
-        const d = new Date(mondayDate);
-        d.setDate(mondayDate.getDate() + i);
-        return {
-          iso: d.toISOString().slice(0, 10),
-          short: d.toLocaleDateString('fr-FR', { weekday: 'short' }).slice(0, 3),
-          emoji: dayEmojis[i],
-          theme: dayThemes[i]
-        };
-      });
-
-      const headEl = document.getElementById('mini-planning-head');
-      const bodyEl = document.getElementById('mini-planning-body');
+      const dayThemes = ['bg-pink-100/80 text-pink-900', 'bg-rose-100/80 text-pink-900', 'bg-fuchsia-100/75 text-fuchsia-900', 'bg-purple-100/75 text-purple-900', 'bg-amber-100/75 text-amber-900', 'bg-pink-200/70 text-pink-950', 'bg-rose-200/70 text-rose-950'];
+      const slotColors = { 'Temps dédié thèse': 'bg-pink-200 text-pink-950 border-pink-300', 'Encadrement (Pr. Bouaziz)': 'bg-indigo-100 text-indigo-900 border-indigo-200', 'Encadrement (Prof de soutien)': 'bg-purple-100 text-purple-900 border-purple-200', "Surveillance d'examen": 'bg-amber-100 text-amber-900 border-amber-200', 'RDV élèves': 'bg-sky-100 text-sky-900 border-sky-200', 'Conférence': 'bg-rose-100 text-rose-900 border-rose-200' };
+      const weekDays = Array.from({ length: 7 }, (_, i) => { const d = new Date(mondayDate); d.setDate(mondayDate.getDate() + i); return { iso: d.toISOString().slice(0, 10), short: d.toLocaleDateString('fr-FR', { weekday: 'short' }).slice(0, 3), emoji: dayEmojis[i], theme: dayThemes[i] }; });
+      const headEl = document.getElementById('mini-planning-head'); const bodyEl = document.getElementById('mini-planning-body');
       if (headEl && bodyEl) {
-        headEl.innerHTML = `<th class="w-8 border-r border-borderWarm bg-pink-50/90 py-1 font-semibold text-pink-900">H</th>` +
-          weekDays.map(d => `<th class="border-r border-borderWarm px-0.5 py-1 font-semibold last:border-r-0 ${d.theme}">${d.emoji}${d.short}.</th>`).join('');
-
-        const hours = Array.from({ length: 17 }, (_, i) => i + 6);
-        bodyEl.innerHTML = hours.map(hour => {
-          const hh = String(hour).padStart(2, '0');
-          return `
-            <tr>
-              <td class="border-r border-borderWarm bg-pink-50/60 px-0.5 py-0.5 text-[7px] font-semibold text-pink-900">${hh}h</td>
-              ${weekDays.map(day => {
-                const slots = state.planning.filter(slot => slot.date === day.iso && parseStartHour(slot.time) === hour);
-                const content = slots.map(slot => {
-                  const cls = slotColors[slot.type] || 'bg-pink-100 text-pink-900 border-pink-200';
-                  return `<div class="truncate rounded border px-0.5 leading-tight ${cls}">${escapeHtml(slot.title)}</div>`;
-                }).join('');
-                return `<td class="h-4 border-r border-borderWarm p-0.5 align-middle last:border-r-0">${content}</td>`;
-              }).join('')}
-            </tr>
-          `;
-        }).join('');
+        headEl.innerHTML = `<th class="w-8 border-r border-borderWarm bg-pink-50/90 py-1 font-semibold text-pink-900">H</th>` + weekDays.map(d => `<th class="border-r border-borderWarm px-0.5 py-1 font-semibold last:border-r-0 ${d.theme}">${d.emoji}${d.short}.</th>`).join('');
+        bodyEl.innerHTML = Array.from({ length: 17 }, (_, i) => i + 6).map(hour => `<tr><td class="border-r border-borderWarm bg-pink-50/60 px-0.5 py-0.5 text-[7px] font-semibold text-pink-900">${String(hour).padStart(2, '0')}h</td>` + weekDays.map(day => { const slots = state.planning.filter(slot => slot.date === day.iso && parseStartHour(slot.time) === hour); return `<td class="h-4 border-r border-borderWarm p-0.5 align-middle last:border-r-0">${slots.map(slot => `<div class="truncate rounded border px-0.5 leading-tight ${slotColors[slot.type] || 'bg-pink-100 text-pink-900 border-pink-200'}">${escapeHtml(slot.title)}</div>`).join('')}</td>`; }).join('') + `</tr>`).join('');
       }
-
       const veilleEl = document.getElementById('mini-veille-list');
-      if (veilleEl) {
-        veilleEl.innerHTML = state.veille.slice(0, 3).map(v => {
-          const already = isAlreadyInTracking(v);
-          return `
-            <div class="flex items-center justify-between gap-2 rounded-xl border border-borderWarm bg-ivory px-3 py-2 text-xs">
-              <div class="min-w-0">
-                <p class="truncate font-semibold text-navy">${escapeHtml(v.name)}</p>
-                <p class="truncate text-[11px] text-muted">${escapeHtml(v.publisher)} · ${escapeHtml(v.deadlineLabel)}</p>
-              </div>
-              <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${already ? 'bg-emerald-100 text-emerald-700' : 'bg-pink-100 text-pink-700'}">${already ? 'Suivi' : escapeHtml(v.relevance || 'Nouveau')}</span>
-            </div>
-          `;
-        }).join('');
-      }
+      if (veilleEl) veilleEl.innerHTML = state.veille.slice(0, 3).map(v => `<div class="flex items-center justify-between gap-2 rounded-xl border border-borderWarm bg-ivory px-3 py-2 text-xs"><div class="min-w-0"><p class="truncate font-semibold text-navy">${escapeHtml(v.name)}</p><p class="truncate text-[11px] text-muted">${escapeHtml(v.publisher)} · ${escapeHtml(v.deadlineLabel)}</p></div><span class="shrink-0 rounded-full bg-pink-100 px-2 py-0.5 text-[10px] font-semibold text-pink-700">${escapeHtml(v.relevance || 'Nouveau')}</span></div>`).join('');
     }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'mon-appli-de-suivi-doctorale.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Export JSON téléchargé.');
-    }
-
-    function importJSON(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          const def = cloneDefaultState();
-          state = {
-            ...def,
-            ...parsed,
-            chapters: Array.isArray(parsed.chapters) && parsed.chapters.length ? parsed.chapters : def.chapters,
-            todos: Array.isArray(parsed.todos) ? parsed.todos : def.todos,
-            tracking: Array.isArray(parsed.tracking) ? dedupeTracking(parsed.tracking) : def.tracking,
-            planning: Array.isArray(parsed.planning) ? parsed.planning : def.planning,
-            veille: Array.isArray(parsed.veille) ? parsed.veille : def.veille,
-            dailyChecks: parsed.dailyChecks && typeof parsed.dailyChecks === 'object' ? parsed.dailyChecks : def.dailyChecks
-          };
-          saveState();
-          renderAll();
-          showToast('Données importées (doublons nettoyés).');
-        } catch {
-          showToast('Fichier JSON invalide.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function resetDemoData() {
-      state = cloneDefaultState();
-      state.tracking = dedupeTracking(state.tracking);
-      saveState();
-      renderAll();
-      showToast('Données réinitialisées (chapitres à 0%).');
-    }
-
-    function renderAll() {
-      renderDailyQuote();
-      renderKPIs();
-      renderDeadlines30();
-      renderDashboardMiniPreviews();
-      renderTracking();
-      renderChapters();
-      renderDailyTracker();
-      renderTodos();
-      renderPlanning();
-      renderVeille();
-      switchTab(state.activeTab || 'dashboard');
-    }
-
+    function exportJSON() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'mon-appli-de-suivi-doctorale.json'; a.click(); URL.revokeObjectURL(url); showToast('Export JSON téléchargé.'); }
+    function importJSON(e) { const file = e.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const parsed = JSON.parse(reader.result); const def = cloneDefaultState(); state = { ...def, ...parsed, tracking: Array.isArray(parsed.tracking) ? dedupeTracking(parsed.tracking) : def.tracking }; saveState(); renderAll(); showToast('Données importées.'); } catch { showToast('Fichier JSON invalide.'); } }; reader.readAsText(file); }
+    function resetDemoData() { lastTransferredId = null; state = cloneDefaultState(); state.tracking = dedupeTracking(state.tracking); saveState(); renderAll(); showToast('Données réinitialisées (45 échéances & 12 veilles).'); }
+    function renderAll() { renderDailyQuote(); renderKPIs(); renderDeadlines30(); renderDashboardMiniPreviews(); renderTracking(); renderChapters(); renderDailyTracker(); renderTodos(); renderPlanning(); renderVeille(); switchTab(state.activeTab || 'dashboard'); }
     window.addEventListener('DOMContentLoaded', renderAll);
   </script>
 </body>
